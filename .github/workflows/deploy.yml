@@ -38,6 +38,6 @@ jobs:
           set sftp:auto-confirm yes;
           set ssl:verify-certificate no;
           open -u ${{ secrets.FTP_USERNAME }},$FTP_PASSWORD sftp://${{ secrets.FTP_SERVER }};
-          mirror -R -e -v _site/ /home/lleahy/lianaleahy.com/;
+          mirror -R -e -v _site/ /home/lleahy/codesplosion.com/;
           bye
           "

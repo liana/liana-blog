@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://lianaleahy.com/sitemap.xml
+Sitemap: https://codesplosion.com/sitemap.xml

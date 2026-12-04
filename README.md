@@ -1,6 +1,6 @@
 # Codesplosion
 
-Personal blog at lianaleahy.com. Built with Eleventy and Tailwind CSS, auto-deployed to DreamHost via GitHub Actions.
+Personal blog at codesplosion.com. Built with Eleventy and Tailwind CSS, auto-deployed to DreamHost via GitHub Actions.
 
 ## Quick Start
 
