@@ -32,12 +32,12 @@ jobs:
 
       - name: Deploy via SFTP
         env:
-          FTP_PASSWORD: ${{ secrets.FTP_PASSWORD }}
+          LFTP_PASSWORD: ${{ secrets.FTP_PASSWORD }}
         run: |
           lftp -c "
           set sftp:auto-confirm yes;
           set ssl:verify-certificate no;
-          open -u ${{ secrets.FTP_USERNAME }},$FTP_PASSWORD sftp://${{ secrets.FTP_SERVER }};
+          open -u ${{ secrets.FTP_USERNAME }} --env-password sftp://${{ secrets.FTP_SERVER }};
           mirror -R -e -v _site/ /home/lleahy/codesplosion.com/;
           bye
           "
