@@ -1,14 +1,48 @@
 # Liana Blog - Session Handoff Document
 
-**Date:** June 14, 2026
-**Project:** Static blog migration (WordPress → 11ty)
+**Date:** December 4, 2026
+**Project:** Codesplosion blog (11ty)
 **Repository:** https://github.com/liana/liana-blog
-**Live Site:** https://lianaleahy.com
+**Live Site:** https://codesplosion.com (lianaleahy.com permanently redirects here)
 **Status:** ✅ Complete & Deployed
 
 ---
 
-## 🎯 Current Status: COMPLETE & LIVE
+## Dec 4, 2026: Primary domain moved to codesplosion.com
+
+### Executive summary
+
+codesplosion.com is now the primary domain and serves the site. lianaleahy.com is a 301 redirect to it that keeps the path, so old post links land on the matching page. Both domains have valid Let's Encrypt certificates that DreamHost renews automatically. The site contact email is now info@codesplosion.com, hosted on DreamHost mail.
+
+### Completed
+
+- **Code (pushed to `main`):**
+  - `aa1033c`: `site.json` url, `robots.txt` sitemap, `README.md`, and the deploy target in `deploy.yml` all point at codesplosion.com. The deploy now uploads to `/home/lleahy/codesplosion.com/`.
+  - `2a74424`: the deploy passes the SFTP password through the `LFTP_PASSWORD` environment variable with `lftp --env-password`, so it is never inlined into the lftp command string.
+  - `d0f446f`: contact email changed from hello@lianaleahy.com to info@codesplosion.com in `site.json` and `src/pages/404.md`.
+- **DreamHost:**
+  - codesplosion.com changed from a redirect to fully hosted (Shared Unlimited, user `lleahy`, directory `/home/lleahy/codesplosion.com`), with a Let's Encrypt certificate added. The hosting wizard installed a default WordPress site there, and the first deploy removed its files (`mirror -e` deletes anything not in `_site`).
+  - lianaleahy.com set to **Redirect Domain** (Settings tab → Non-Hosting Options) pointing at https://codesplosion.com. Its certificate kept working after the switch.
+  - codesplosion.com mail moved from a stale Google MX record (incomplete setup: no verification or DKIM records) to DreamHost (`mx1`/`mx2.dreamhost.com`), and info@codesplosion.com created.
+- **GitHub secrets:** `FTP_PASSWORD` was reset and `FTP_SERVER` was set to `codesplosion.com`. `FTP_USERNAME` is unchanged.
+
+### Open loops
+
+- **Test the contact email.** Send a message to info@codesplosion.com and confirm it arrives. The mail records went live at the end of the session.
+- **www vs. bare domain.** codesplosion.com redirects to www.codesplosion.com, while the canonical URLs use the bare domain. To make them match, turn off the www redirect in the DreamHost domain settings.
+- **Placeholder socials in `site.json`.** The Instagram, Facebook, and Twitter values are still `yourhandle`/`yourprofile`. Nothing renders them, because `components/social-links.njk` is not included anywhere. Remove or fill them in. The footer LinkedIn link is correct.
+- **Unused image files.** `src/assets/images/featured/vibe-coding.png` is an HTML WordPress 404 page saved during the migration, and `vibe-coding.jpg` is unreferenced. The post uses `vibe-coding-new.png`. Both are safe to delete.
+- **Search Console (optional).** Add codesplosion.com and run Change of Address from lianaleahy.com.
+
+### Contextual intent
+
+- **Why Redirect Domain and not an `.htaccess` redirect:** it took less effort, and DreamHost kept lianaleahy.com's certificate valid. While codesplosion.com was a redirect-only domain, https on it failed with a self-signed certificate. That's why it was moved to full hosting before the swap.
+- **Why `--env-password`:** inlining `$FTP_PASSWORD` into the `lftp -c "..."` string breaks when the password contains characters that lftp or the shell parse specially. Keep the env-var form if the deploy is edited.
+- **Deploy auth failure symptom:** `mirror: Login failed: Login incorrect` in the Deploy via SFTP step means the `FTP_PASSWORD` secret is wrong. Update it at https://github.com/liana/liana-blog/settings/secrets/actions. The `!` prefix in Claude Code is not interactive, so `gh secret set` from there stores an empty value. Run it in a real terminal or use the web page.
+
+---
+
+## Jun 14, 2026
 
 ### ✅ What Was Completed This Session (Jun 14, 2026)
 
