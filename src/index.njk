@@ -1,85 +1,201 @@
 ---
 layout: layouts/base.njk
 title: Home
+description: "The AI explosion is here. Let's make it work for you. Codesplosion helps teams plan, build and run AI products they can trust."
 ---
+{# All homepage copy lives in src/_data/home.json. This template only renders it. #}
+<style>
+  .home-wrap { max-width: 64rem; margin: 0 auto; padding: 0 1rem; }
+  .home-section { padding: 4.5rem 0; border-top: 1px solid #E7E5E4; }
+  .home-eyebrow { font-family: Inter, system-ui, sans-serif; font-size: 0.8rem; font-weight: 600; letter-spacing: 0.12em; text-transform: uppercase; color: #2D6A4F; margin-bottom: 0.75rem; }
+  .home-h2 { font-family: Merriweather, Georgia, serif; font-size: 1.9rem; line-height: 1.3; color: #1A1A1A; margin-bottom: 2rem; }
+  .home-btn { display: inline-block; background: #1B4332; color: #FFFFFF; padding: 0.85rem 1.5rem; border-radius: 0.5rem; font-weight: 600; font-size: 1.05rem; transition: background-color 0.2s ease; }
+  .home-btn:hover { background: #2D6A4F; color: #FFFFFF; }
+  .home-btn:focus-visible, .home-link:focus-visible, .home-card a:focus-visible { outline: 3px solid #2D6A4F; outline-offset: 3px; }
+  .home-link { color: #1B4332; font-weight: 600; }
+  .home-link:hover { color: #2D6A4F; }
+  .home-grid { display: grid; gap: 1.5rem; grid-template-columns: 1fr; }
+  @media (min-width: 768px) { .home-grid-2 { grid-template-columns: 1fr 1fr; } .home-grid-3 { grid-template-columns: repeat(3, 1fr); } .home-grid-4 { grid-template-columns: repeat(4, 1fr); } .home-grid-case { grid-template-columns: 2fr 3fr; } }
+  .home-deliverables { margin: 0 0 0.25rem; padding: 0; list-style: none; }
+  .home-deliverables li { position: relative; padding-left: 1.4rem; margin-bottom: 0.6rem; line-height: 1.55; color: #44403C; }
+  .home-deliverables li::before { content: ""; position: absolute; left: 0.1rem; top: 0.55rem; width: 0.55rem; height: 0.55rem; border: 2px solid #2D6A4F; border-radius: 2px; }
+  .home-card { background: #FFFFFF; border: 1px solid #E7E5E4; border-radius: 0.5rem; padding: 1.75rem; }
 
+  .case-shot { display: block; border-radius: 0.6rem; overflow: hidden; border: 1px solid #D6D3D1; box-shadow: 0 12px 30px -12px rgba(27, 67, 50, 0.35); transform: rotate(-1.2deg); transition: transform 0.3s ease; }
+  .case-shot:hover { transform: rotate(0deg) translateY(-3px); }
+  .case-shot:focus-visible { outline: 3px solid #2D6A4F; outline-offset: 4px; }
+  .case-shot img { display: block; width: 100%; height: auto; }
+  @media (prefers-reduced-motion: reduce) { .case-shot, .case-shot:hover { transform: none; transition: none; } }
 
-<div class="bg-white py-16">
-  <div class="max-w-5xl mx-auto px-4">
+  /* Hero with brand mark: mark beside the text on wide screens, small above it on phones */
+  .hero-grid { display: grid; gap: 1.5rem; grid-template-columns: 1fr; align-items: center; }
+  .hero-mark { width: 14rem; grid-row: 1; }
+  @media (min-width: 900px) { .hero-grid { grid-template-columns: 1fr 24rem; gap: 3rem; } .hero-mark { width: 100%; grid-row: auto; } }
+  /* Headline: each sentence on its own line, sized so neither line wraps */
+  .hero-title { font-weight: 700; font-family: Merriweather, Georgia, serif; font-size: clamp(1.35rem, 6.2vw, 2.6rem); line-height: 1.25; color: #1A1A1A; margin: 0 0 2rem; }
+  .hero-title span { display: block; white-space: nowrap; color: inherit; font-weight: inherit; }
+  @media (min-width: 900px) { .hero-title { font-size: clamp(1.7rem, 3.3vw, 2.6rem); } }
+  .hero-burst { display: block; width: 100%; height: auto; animation: burst-pop 0.6s cubic-bezier(.2,1.4,.4,1) both; animation-delay: 0.15s; }
+  @keyframes burst-pop { from { opacity: 0; transform: scale(0.7) rotate(-6deg); } to { opacity: 1; transform: none; } }
+  @media (prefers-reduced-motion: reduce) { .hero-burst { animation: none; } }
 
-  <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8 reveal-stagger">
-    {% set postslist = collections.posts %}
-    {% for post in postslist.slice(0, 6) %}
-      <div class="reveal">
-      {% include "components/post-card.njk" %}
+  /* Track record rows: result on the left, quotes from that company on the right */
+  .record-row { display: grid; grid-template-columns: 1fr; gap: 1.25rem; padding: 2rem 0; border-bottom: 1px solid #E7E5E4; }
+  .record-row:first-of-type { border-top: 1px solid #E7E5E4; }
+  @media (min-width: 768px) { .record-row { grid-template-columns: 2fr 3fr; gap: 3rem; } }
+  .record-quote { border-left: 4px solid #1B4332; padding-left: 1.25rem; margin: 0 0 1.5rem; }
+  .record-quote:last-child { margin-bottom: 0; }
+  .record-quote blockquote { font-family: Merriweather, Georgia, serif; font-size: 1.05rem; line-height: 1.75; color: #1A1A1A; margin-bottom: 0.6rem; }
+  .record-quote figcaption { font-size: 0.9rem; }
+  .record-quote-minor { border-left-color: #A8A29E; }
+  .record-quote-minor blockquote { font-size: 0.95rem; line-height: 1.7; }
+
+  /* Signature: the build record, set like an itemized invoice */
+  .ledger { font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace; font-size: 0.95rem; color: #1A1A1A; background: #FFFFFF; border: 1px solid #1B4332; border-radius: 0.5rem; padding: 1.5rem 1.75rem; }
+  .ledger-head, .ledger-row, .ledger-total { display: grid; grid-template-columns: 11rem 1fr; gap: 1rem; padding: 0.7rem 0; }
+  .ledger-head { font-size: 0.75rem; letter-spacing: 0.1em; text-transform: uppercase; color: #57534E; border-bottom: 1px solid #1B4332; }
+  .ledger-row { border-bottom: 1px dashed #D6D3D1; }
+  .ledger-total { border-top: 2px solid #1B4332; margin-top: 0.25rem; font-weight: 700; }
+  .ledger-caught { font-family: Inter, system-ui, sans-serif; color: #44403C; line-height: 1.55; }
+  .ledger-row span, .ledger-total span, .ledger-head span { color: inherit; }
+  .ledger.is-printing .ledger-row, .ledger.is-printing .ledger-total { opacity: 0; transform: translateY(-6px); }
+  .ledger .ledger-row, .ledger .ledger-total { transition: opacity 0.35s ease, transform 0.35s ease; }
+  .ledger .is-printed { opacity: 1 !important; transform: none !important; }
+  .ledger-total.is-printed { animation: ledger-stamp 0.5s ease-out; }
+  @keyframes ledger-stamp { 0% { background: rgba(45, 106, 79, 0.18); } 100% { background: transparent; } }
+  @media (max-width: 560px) {
+    .ledger { padding: 1rem; font-size: 0.85rem; }
+    .ledger-head, .ledger-row, .ledger-total { grid-template-columns: 1fr; gap: 0.25rem; }
+    .ledger-head span + span { display: none; }
+  }
+</style>
+
+{# Hero: headline and button on the left, logo on the right #}
+<section style="padding: 5rem 0 4.5rem; background: #FAFAF9; overflow: hidden;">
+  <div class="home-wrap">
+    <div class="hero-grid">
+      <div>
+        <h1 class="animate-fade-in-up hero-title">{% for line in home.hero.headline %}<span>{{ line }}</span>{% endfor %}</h1>
+        <a href="{{ home.cta.href }}" class="home-btn">{{ home.cta.label }}</a>
       </div>
-    {% endfor %}
+      <div class="hero-mark"><img src="/assets/images/codesplosion-burst.png" alt="CODESPLOSION! in a comic-book starburst" width="504" height="272" class="hero-burst"></div>
+    </div>
   </div>
+</section>
 
-  <div class="text-center mt-12">
-    <a href="/blog/" class="text-brand-green hover:text-brand-green-light font-medium text-lg transition-colors">
-      View All Posts →
-    </a>
+{# Engagements #}
+<section id="work" class="home-section">
+  <div class="home-wrap">
+    <p class="home-eyebrow">Work with me</p>
+    <h2 class="home-h2">Engagements</h2>
+    <div class="home-grid home-grid-2 reveal-stagger">
+      {% for item in home.engagements %}
+      <div class="home-card reveal" style="display: flex; flex-direction: column;">
+        <h3 style="font-size: 1.3rem; color: #1A1A1A; margin-bottom: 0.6rem;">{{ item.name }}</h3>
+        <p style="line-height: 1.65; color: #44403C; margin-bottom: 1.25rem;">{{ item.promise }}</p>
+        <p class="home-eyebrow" style="margin-bottom: 0.5rem;">What you get</p>
+        <ul class="home-deliverables">
+          {% for d in item.deliverables %}<li>{{ d }}</li>{% endfor %}
+        </ul>
+        <p style="margin-top: auto; padding-top: 1.25rem; border-top: 1px solid #E7E5E4;">
+          {% if item.price %}<span style="font-weight: 600; color: #1A1A1A; margin-right: 1rem;">{{ item.price }}</span>{% endif %}
+          <a href="mailto:info@codesplosion.com?subject={{ ('Scope and pricing: ' + item.name) | urlencode }}" class="home-link">Scope and pricing &rarr;</a>
+        </p>
+      </div>
+      {% endfor %}
+    </div>
   </div>
-  </div>
-</div>
+</section>
 
-<div class="bg-brand-bg-alt py-16 border-t border-gray-200">
-  <div class="max-w-5xl mx-auto px-4">
-    <h2 class="text-3xl font-bold text-gray-900 mb-8 reveal">Featured</h2>
-
-    <div class="grid md:grid-cols-4 gap-6 reveal-stagger">
-      <div class="bg-white rounded-lg overflow-hidden border border-gray-200 hover:border-gray-300 hover:shadow-sm transition-all reveal">
-        <img src="/assets/images/featured-media/broadway-to-engineering.jpg" alt="From Broadway to Engineering" class="w-full h-48 object-cover">
-        <div class="p-6">
-          <h3 class="text-xl font-bold text-gray-900 mb-3">
-            <a href="https://hanselminutes.com/833/from-broadway-to-engineering-to-product-with-liana-leahy" target="_blank" rel="noopener noreferrer" class="hover:text-brand-green-light">
-              From Broadway to Engineering to Product with Liana Leahy
-            </a>
-          </h3>
-          <p class="text-gray-600 mb-4">Scott Hanselman discusses Liana Leahy's career transition from Broadway into technology fields.</p>
-          <span class="text-sm text-gray-400">Podcast - Hanselminutes</span>
-        </div>
+{# Case study with the build record #}
+<section class="home-section" style="background: #FAFAF9;">
+  <div class="home-wrap">
+    <p class="home-eyebrow">Case study</p>
+    <h2 class="home-h2">{{ home.caseStudy.title }}</h2>
+    <div class="home-grid home-grid-case" style="gap: 3rem; align-items: start;">
+      <div>
+        <a href="{{ home.caseStudy.url }}" class="case-shot" aria-label="Read the Codesplosion Digest case study">
+          <img src="{{ home.caseStudy.image }}" alt="{{ home.caseStudy.imageAlt }}" width="{{ home.caseStudy.imageWidth }}" height="{{ home.caseStudy.imageHeight }}" loading="lazy">
+        </a>
+        <p style="font-size: 1.1rem; line-height: 1.7; color: #44403C; margin: 1.5rem 0;">{{ home.caseStudy.summary }}</p>
+        <a href="{{ home.caseStudy.url }}" class="home-link">Read the case study &rarr;</a>
       </div>
-
-      <div class="bg-white rounded-lg overflow-hidden border border-gray-200 hover:border-gray-300 hover:shadow-sm transition-all reveal">
-        <img src="/assets/images/featured-media/mbta-article.jpg" alt="MBTA Article" class="w-full h-48 object-cover">
-        <div class="p-6">
-          <h3 class="text-xl font-bold text-gray-900 mb-3">
-            <a href="https://medium.com/@lleahy/how-mbta-com-listens-and-learns-from-you-2ad53664b52f" target="_blank" rel="noopener noreferrer" class="hover:text-brand-green-light">
-              Mbta.com listens and learns from you
-            </a>
-          </h3>
-          <p class="text-gray-600 mb-4">An exploration of user research and product strategy applied to improving the MBTA website.</p>
-          <span class="text-sm text-gray-400">Article - Medium</span>
-        </div>
-      </div>
-
-      <div class="bg-white rounded-lg overflow-hidden border border-gray-200 hover:border-gray-300 hover:shadow-sm transition-all reveal">
-        <img src="/assets/images/featured-media/deprecations-video.jpeg" alt="Deprecations Video" class="w-full h-48 object-cover">
-        <div class="p-6">
-          <h3 class="text-xl font-bold text-gray-900 mb-3">
-            <a href="https://www.youtube.com/watch?v=BX-xcaJH6AA" target="_blank" rel="noopener noreferrer" class="hover:text-brand-green-light">
-              My Journey through Deprecations
-            </a>
-          </h3>
-          <p class="text-gray-600 mb-4">A musical performance about deprecated code, presented at Boston's Wicked Good Ruby conference.</p>
-          <span class="text-sm text-gray-400">Video - YouTube</span>
-        </div>
-      </div>
-
-      <div class="bg-white rounded-lg overflow-hidden border border-gray-200 hover:border-gray-300 hover:shadow-sm transition-all reveal">
-        <img src="/assets/images/featured-media/js-party-podcast.webp" alt="JS Party Podcast" class="w-full h-48 object-cover">
-        <div class="p-6">
-          <h3 class="text-xl font-bold text-gray-900 mb-3">
-            <a href="https://changelog.com/jsparty/203" target="_blank" rel="noopener noreferrer" class="hover:text-brand-green-light">
-              From engineering to product
-            </a>
-          </h3>
-          <p class="text-gray-600 mb-4">Amal and KBall interview Liana Leahy regarding her professional evolution from software engineering to product management.</p>
-          <span class="text-sm text-gray-400">Podcast - Changelog</span>
-        </div>
+      <div class="ledger" data-ledger role="table" aria-label="Build record: what each step caught">
+        <div class="ledger-head" role="row"><span role="columnheader">Step</span><span role="columnheader">What it caught</span></div>
+        {% for row in home.caseStudy.ledger %}
+        <div class="ledger-row" role="row"><span role="cell">{{ loop.index }}. {{ row.step }}</span><span role="cell" class="ledger-caught">{{ row.caught }}</span></div>
+        {% endfor %}
+        <div class="ledger-total" role="row"><span role="cell" style="grid-column: 1 / -1;">{{ home.caseStudy.ledgerResult }}</span></div>
       </div>
     </div>
   </div>
-</div>
+</section>
+
+{# Track record: each past role's result paired with recommendations from that company #}
+<section class="home-section" style="background: #FAFAF9;">
+  <div class="home-wrap">
+    <p class="home-eyebrow">Track record</p>
+    <h2 class="home-h2">What colleagues say</h2>
+    {% for item in home.results %}
+    <div class="record-row reveal">
+      <div>
+        <h3 style="font-size: 1.2rem; font-weight: 700; color: #1A1A1A; margin-bottom: 0.2rem;">{{ item.org }}</h3>
+        <p style="font-size: 0.95rem; color: #57534E; margin-bottom: 0.75rem;">{{ item.role }}</p>
+        <p style="line-height: 1.65; color: #44403C;">{{ item.result }}</p>
+      </div>
+      <div>
+        {% for t in item.quotes %}
+        <figure class="record-quote{% if not loop.first %} record-quote-minor{% endif %}">
+          <blockquote>&ldquo;{{ t.quote }}&rdquo;</blockquote>
+          <figcaption><span style="font-weight: 700; color: #1A1A1A;">{{ t.name }}</span><span style="color: #57534E;">, {{ t.context }}</span></figcaption>
+        </figure>
+        {% endfor %}
+      </div>
+    </div>
+    {% endfor %}
+    <p style="margin-top: 2rem;"><a href="https://www.linkedin.com/in/lleahy/details/recommendations" class="home-link">All recommendations on LinkedIn &rarr;</a></p>
+  </div>
+</section>
+
+{# Writing #}
+<section class="home-section">
+  <div class="home-wrap">
+    <p class="home-eyebrow">Writing</p>
+    <h2 class="home-h2">Recent posts</h2>
+    <div class="home-grid home-grid-3 reveal-stagger">
+      {% for post in collections.posts.slice(0, 3) %}
+      <div class="reveal">{% include "components/post-card.njk" %}</div>
+      {% endfor %}
+    </div>
+    <p style="margin-top: 2rem;"><a href="/blog/" class="home-link">All posts &rarr;</a></p>
+  </div>
+</section>
+
+{# Featured media #}
+<section class="home-section" style="background: #FAFAF9;">
+  <div class="home-wrap">
+    <p class="home-eyebrow">Talks and interviews</p>
+    <h2 class="home-h2">Featured</h2>
+    <div class="home-grid home-grid-4 reveal-stagger">
+      {% for f in home.featured %}
+      <div class="home-card reveal" style="padding: 0; overflow: hidden;">
+        <img src="{{ f.image }}" alt="" style="width: 100%; height: 10rem; object-fit: cover;">
+        <div style="padding: 1.25rem;">
+          <h3 style="font-size: 1.05rem; line-height: 1.4; margin-bottom: 0.6rem;"><a href="{{ f.url }}" target="_blank" rel="noopener noreferrer" style="color: #1A1A1A;">{{ f.title }}</a></h3>
+          <p style="font-size: 0.9rem; line-height: 1.55; color: #57534E; margin-bottom: 0.75rem;">{{ f.description }}</p>
+          <span style="font-size: 0.8rem; color: #78716C;">{{ f.source }}</span>
+        </div>
+      </div>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+{# Closing call to action #}
+<section class="home-section" style="text-align: center;">
+  <div class="home-wrap">
+    <h2 class="home-h2" style="margin-bottom: 1.25rem;">Building an AI product?</h2>
+    <p style="font-size: 1.1rem; color: #44403C; margin-bottom: 2rem;">Tell me what you're building and where it's stuck.</p>
+    <a href="{{ home.cta.href }}" class="home-btn">{{ home.cta.label }}</a>
+  </div>
+</section>

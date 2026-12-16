@@ -1,10 +1,39 @@
 # Liana Blog - Session Handoff Document
 
-**Date:** December 4, 2026
+**Date:** December 16, 2026
 **Project:** Codesplosion blog (11ty)
 **Repository:** https://github.com/liana/liana-blog
 **Live Site:** https://codesplosion.com (lianaleahy.com permanently redirects here)
 **Status:** ✅ Complete & Deployed
+
+---
+
+## Dec 16, 2026: Homepage becomes the consultancy landing page
+
+### Executive summary
+
+codesplosion.com now opens on a consultancy homepage for Codesplosion; the blog moved to `/blog/` as supporting proof. The homepage content is data-driven from `src/_data/home.json`.
+
+### Completed
+
+- New homepage (`src/index.njk`): hero with the CODESPLOSION! starburst logo and "The AI explosion is here. / Let's make it work for you.", four engagements (Idea to Launched Product, AI That Pays for Itself, AI Governance Setup, Fractional AI Product Lead), the Digest case study with an animated build record, "What colleagues say" (results paired with recommendations per company), recent posts, featured media, closing CTA.
+- Case study post `src/posts/2026-12-16-codesplosion-digest.md` (text from the Pippin draft, EXTRA! illustration as the featured image, resized screenshots).
+- Header is responsive (stacks on phones). Nav: Engagements, Blog, About. Resume removed from the menu; `/resume/` forwards to the Google Doc.
+- About page: Amazon role moved into the career paragraph as past work.
+
+### Open loops
+
+- **Booking link.** The CTA opens an email to info@codesplosion.com. When a calendar link exists, change `cta.href` in `home.json`.
+- **Prices.** Engagement cards have an empty `price` field; fill it to show a price.
+- **Pages to split later.** Move Track record and Featured to About, and give engagements a Services page, once prices or a process section are added.
+- Earlier open loops below (www redirect, placeholder socials, unused images, Search Console) are still open.
+
+### Contextual intent
+
+- No build costs on the site: showing token cost would undercut consulting prices; the build record shows what each step caught instead.
+- Plain language throughout: buyers don't know AI jargon (PRD, evals, gates); keep copy in their terms.
+- Testimonials sit with the company they came from so each result has its own evidence. Dave Barker's quote came from email and is approved for use.
+- The logo is a cutout, not a generated asset; three small outline segments were redrawn where the fish bubble, bowl splash and thought bubble overlapped.
 
 ---
 

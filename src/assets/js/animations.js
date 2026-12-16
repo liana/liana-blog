@@ -20,3 +20,24 @@ document.addEventListener('DOMContentLoaded', () => {
     observer.observe(el);
   });
 });
+
+// Build record on the homepage: rows print in one at a time when the record
+// scrolls into view. Without JS or with reduced motion, the finished record
+// shows as-is.
+document.addEventListener('DOMContentLoaded', () => {
+  const ledger = document.querySelector('[data-ledger]');
+  if (!ledger || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+
+  const rows = ledger.querySelectorAll('.ledger-row, .ledger-total');
+  const ROW_GAP_MS = 260;
+
+  ledger.classList.add('is-printing');
+  const observer = new IntersectionObserver((entries) => {
+    if (!entries[0].isIntersecting) return;
+    observer.disconnect();
+    rows.forEach((row, i) => {
+      setTimeout(() => row.classList.add('is-printed'), i * ROW_GAP_MS);
+    });
+  }, { threshold: 0.35 });
+  observer.observe(ledger);
+});

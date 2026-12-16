@@ -1,0 +1,163 @@
+{
+  "hero": {
+    "headline": ["The AI explosion is here.", "Let's make it work for you."]
+  },
+  "cta": {
+    "label": "Set up an intro call",
+    "href": "mailto:info@codesplosion.com?subject=Intro%20call"
+  },
+  "engagements": [
+    {
+      "name": "Idea to Launched Product",
+      "promise": "I turn your idea into a clear plan and a working first version that keeps working once real customers use it.",
+      "deliverables": [
+        "A written plan of what the product will and won't do, so the build stays focused and on budget",
+        "Clickable screens you can try before anything is built, while changes are still cheap",
+        "The product delivered in working pieces, so you see progress at every step and problems surface early",
+        "Built-in tests for every AI feature, so you know its answers are accurate before your customers see them"
+      ],
+      "price": ""
+    },
+    {
+      "name": "AI That Pays for Itself",
+      "promise": "Put AI and agents where they cut real cost or time, and skip the places they only add risk.",
+      "deliverables": [
+        "A review of where AI could save your team time or money, ranked by payoff and risk",
+        "A clear recommendation to build, buy or skip for each one",
+        "A simple way to measure whether each AI tool is actually working",
+        "A written roadmap and a walkthrough call"
+      ],
+      "price": ""
+    },
+    {
+      "name": "AI Governance Setup",
+      "promise": "Ground rules that let your team use AI coding tools without losing control of your product.",
+      "deliverables": [
+        "Written rules the AI follows every time, like asking before it changes anything",
+        "One automatic check that every change has to pass before it's accepted",
+        "A second review of every change, so mistakes get caught before they ship",
+        "Tests that catch an AI feature giving wrong answers before your customers do"
+      ],
+      "price": ""
+    },
+    {
+      "name": "Fractional AI Product Lead",
+      "promise": "An experienced product leader for your AI work, part time, without a full-time hire.",
+      "deliverables": [
+        "A roadmap that ties AI work to business results",
+        "Clear requirements your engineers can build from",
+        "Launch planning and safe-use policies for AI",
+        "A direct line between working sessions"
+      ],
+      "price": ""
+    }
+  ],
+  "caseStudy": {
+    "title": "Codesplosion Digest",
+    "summary": "A daily workspace app that puts meetings, email, tasks and news on one page, with AI briefs checked word for word against their sources. It was built by an AI coding assistant under the same rules and checks offered here.",
+    "url": "/posts/2026-12-16-codesplosion-digest/",
+    "image": "/assets/images/case-studies/digest-dossier.jpg",
+    "imageWidth": 685,
+    "imageHeight": 570,
+    "imageAlt": "A meeting dossier from Codesplosion Digest, showing the attendees, an AI brief, recent email and the organization's news. All data is made up.",
+    "ledger": [
+      { "step": "Rules before code", "caught": "The AI asks before it changes anything, and every change passes one automatic check." },
+      { "step": "Plan one piece at a time", "caught": "A written list of features we agreed not to build kept the project from growing out of control." },
+      { "step": "Check every outside service", "caught": "Several services behaved differently than planned. We caught it before any code depended on them." },
+      { "step": "Try the screens first", "caught": "Clicking through rough versions of the screens changed the layout and cut a feature, while changes were still cheap." },
+      { "step": "Build in small working pieces", "caught": "An independent reviewer caught bugs the builders missed, and each fix came with a test." },
+      { "step": "Test it by hand", "caught": "Real use found unclear save messages and controls that behaved differently." }
+    ],
+    "ledgerResult": "Shipped. A product people want, where AI mistakes get caught by the process not by your customers."
+  },
+  "results": [
+    {
+      "org": "Woebot Health",
+      "role": "Director of Product Management",
+      "result": "Built the enterprise product division for an AI mental health agent, with 40% growth in activations and a 43% clinician referral rate.",
+      "quotes": [
+        {
+          "quote": "Her exceptional communication skills, combined with her technical understanding and ability to navigate complex operational challenges directly contributed to our successful deployment of Woebot in real world clinical settings and health systems, resulting in 4x higher adoption of our product than comparison follow through with behavioural health services.",
+          "name": "Alison Darcy",
+          "context": "Founder of Woebot Health, now at X, The Moonshot Factory"
+        },
+        {
+          "quote": "Liana is a strong product manager with an engineering background, who can think deeply and analytically about a particular algorithm or technical approach, while also being able to maintain a wholistic view.",
+          "name": "Casey Sackett",
+          "context": "CTO at MyHealthTeam"
+        },
+        {
+          "quote": "Getting engineers, peers within the company, AND the healthcare leaders we served comfortable with the constant barrage of new tech is NOT easy work. She handled it like a dream.",
+          "name": "Chris Hemphill",
+          "context": "AI strategy in digital mental health"
+        }
+      ]
+    },
+    {
+      "org": "MBTA",
+      "role": "Senior Product Manager",
+      "result": "Led the data-driven roadmap for MBTA.com, which reaches 15M+ monthly users, raising Net Promoter Score 26% and daily active users 9%. MBTA.com was a 2019 Webby Honoree.",
+      "quotes": [
+        {
+          "quote": "Under Liana's leadership, the web tools team has rolled out feature after feature, every one of them backed up by data showing customers navigating more easily and getting more information. With limited resources they have delivered meaningful, quality improvements at a relentless pace.",
+          "name": "Dave Barker",
+          "context": "Director, MBTA Customer Technology Department"
+        }
+      ]
+    },
+    {
+      "org": "MeYou Health",
+      "role": "Software Engineer, then Product Manager",
+      "result": "Shipped a counselor platform that raised counselor efficiency 28%, and a well-being platform with 12% higher conversion and 74% engagement 90 days after signup.",
+      "quotes": [
+        {
+          "quote": "Liana embraced every project with dedication and constantly sought to improve product performance, team productivity, and her own skillset and expertise.",
+          "name": "Josée Poirier, PhD",
+          "context": "Worked with Liana at MeYou Health"
+        }
+      ]
+    },
+    {
+      "org": "Harvard Berkman Center",
+      "role": "Senior Software Engineer",
+      "result": "Led product and technical development of the StopBadware Clearinghouse with Google, now a standalone nonprofit.",
+      "quotes": [
+        {
+          "quote": "In whatever capacity and endeavor she takes on in engineering or management she stands out because of her leadership and desire to deliver an excellent product or service.",
+          "name": "Jason Callina",
+          "context": "Fractional CTO and founding engineer"
+        }
+      ]
+    }
+  ],
+  "featured": [
+    {
+      "title": "From Broadway to Engineering to Product with Liana Leahy",
+      "description": "Scott Hanselman discusses Liana Leahy's career transition from Broadway into technology fields.",
+      "source": "Podcast - Hanselminutes",
+      "url": "https://hanselminutes.com/833/from-broadway-to-engineering-to-product-with-liana-leahy",
+      "image": "/assets/images/featured-media/broadway-to-engineering.jpg"
+    },
+    {
+      "title": "Mbta.com listens and learns from you",
+      "description": "An exploration of user research and product strategy applied to improving the MBTA website.",
+      "source": "Article - Medium",
+      "url": "https://medium.com/@lleahy/how-mbta-com-listens-and-learns-from-you-2ad53664b52f",
+      "image": "/assets/images/featured-media/mbta-article.jpg"
+    },
+    {
+      "title": "My Journey through Deprecations",
+      "description": "A musical performance about deprecated code, presented at Boston's Wicked Good Ruby conference.",
+      "source": "Video - YouTube",
+      "url": "https://www.youtube.com/watch?v=BX-xcaJH6AA",
+      "image": "/assets/images/featured-media/deprecations-video.jpeg"
+    },
+    {
+      "title": "From engineering to product",
+      "description": "Amal and KBall interview Liana Leahy regarding her professional evolution from software engineering to product management.",
+      "source": "Podcast - Changelog",
+      "url": "https://changelog.com/jsparty/203",
+      "image": "/assets/images/featured-media/js-party-podcast.webp"
+    }
+  ]
+}
