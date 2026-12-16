@@ -51,7 +51,7 @@ Claude wrote the code, and the app itself uses AI to write meeting briefs. So th
 
 I answered it the same way I would for a client, by treating it as two separate problems. The first is the code Claude wrote, which has to be clear, tested and easy to maintain, because I'll be the one changing it later. The second is the model the app calls while it runs, which has to return what we expect every time, without making things up. Plain code does most of the work, and the model gets only two jobs, writing each meeting's brief and drafting tomorrow's priority. Code checks everything the model returns before anyone sees it, and keeping the model to two jobs also keeps the app cheap to run.
 
-## How I made sure the AI did its job
+## How I kept the AI honest
 
 **Ground rules first.** Before any code was written, the AI got a set of written rules it follows every time. It asks before changing anything, it stops and tells me when something fails, and every change has to pass one automatic check before it's accepted.
 
