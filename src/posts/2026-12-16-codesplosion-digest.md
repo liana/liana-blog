@@ -16,7 +16,7 @@ excerpt: "A personal web app that puts my meetings, email, tasks and industry ne
 
 My workday lived in too many places. Meetings sat on my calendar, their context was buried in email and notes, and the news I follow landed in my inbox next to everything else. On a busy day it was easy to walk into a meeting having forgotten a promise I made in the last one.
 
-## How I'll know it's working
+## How I'll measure success
 
 I set the goals before any design work, so every later decision had something to answer to. Each goal has a starting point and a target, and the app records most of them itself, so I never keep score by hand.
 
@@ -51,21 +51,23 @@ Claude wrote the code, and the app itself uses AI to write meeting briefs. So th
 
 I answered it the same way I would for a client, by treating it as two separate problems. The first is the code Claude wrote, which has to be clear, tested and easy to maintain, because I'll be the one changing it later. The second is the model the app calls while it runs, which has to return what we expect every time, without making things up. Plain code does most of the work, and the model gets only two jobs, writing each meeting's brief and drafting tomorrow's priority. Code checks everything the model returns before anyone sees it, and keeping the model to two jobs also keeps the app cheap to run.
 
-## How I kept the AI honest
+## How I built it
 
-**Ground rules first.** Before any code was written, the AI got a set of written rules it follows every time. It asks before changing anything, it stops and tells me when something fails, and every change has to pass one automatic check before it's accepted.
+**Ground rules first.** Before any code was written, Claude got written rules it follows in every session. It asks before changing anything, stops and tells me when something fails, and every change has to pass one automatic check.
 
-**A product plan written one piece at a time.** The product requirements covered the problem, the goals above, who the app is for and what it does. Each part was reviewed before the next was written. A list of features we agreed not to build kept the project from growing out of control.
+**A plan written one piece at a time.** The plan covered the problem, the goals above, who the app is for and what it does, and I approved each part before the next. A list of features we agreed not to build kept the project from growing out of control.
 
-**Every outside service tested first.** The app depends on a calendar, email, a task list and news feeds. Small test programs checked how each one really behaves. Several didn't match the plan, and those surprises were cheap to fix because nothing had been built on them yet.
+**Outside services tested first.** Small test programs checked how the calendar, email, task list and news feeds really behave. Several surprised us, and those were cheap to fix because nothing had been built on them yet.
 
-**Screens prototyped before building.** I clicked through rough versions of the screens as a user would. That changed the layout, cut a planned feature and dropped a goal for tracking follow-ups from my notes, because they were already on my task list.
+**Screens tried before building.** I clicked through rough versions of the screens as a user would. That changed the layout, cut a feature and dropped a goal that duplicated my task list.
 
-**Every piece passed four checks.** The app development was broken up into smaller working pieces. For each one, the AI checked its own work, the whole app ran through scripted tests in a real browser, a separate AI that hadn't seen the work reviewed every change, catching bugs the builder missed. And finally I smoke tested new features as the app evolved myself before anything shipped.
+**Four checks on every piece.** The app was built in small working pieces. Claude checked its own work, the app ran through scripted tests in a real browser, a fresh reviewer that never saw the build read every change, and I tested it myself before anything shipped.
 
-**The AI was tested before it saw real email.** Each AI job got a set of practice cases with correct answers written by hand, and I set the passing score before the first run. The smallest, cheapest AI model passed, so that's the one the app uses.
+**The model was tested before it saw real email.** Each model job got practice cases with correct answers written by hand, and I set the passing score before the first run. The smallest, cheapest model passed, so that's the one the app uses.
 
-**Every AI answer is checked.** If a sentence in a brief doesn't quote its source email or notes word for word, the app drops it. The AI can't change anything on its own.
+**Every model answer is checked.** If a sentence in a brief doesn't quote its source email or notes word for word, the app drops it. The model can't change anything on its own.
+
+**Evals keep the model honest over time.** The practice cases run again whenever the model, its price or a prompt changes. Every answer is logged too, so if the app starts dropping more sentences, I'll know the model is drifting.
 
 ## Want this for your team?
 
