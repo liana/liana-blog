@@ -26,7 +26,12 @@
 
 ### Open loops
 
-- Featured still sits on the homepage. The Dec 16 note to move it to About still stands.
+- **Next step, approved Dec 17:** move Featured (talks and interviews) from the homepage to the About page. Plan to confirm at session start: place it below "What colleagues say", move `featured` from `home.json` to its own data file, and leave the homepage as hero, Recent posts, CTA.
+
+### Cache-busting fix (shipped)
+
+- The host caches CSS and JS for 30 days (`max-age=2592000`); HTML for 10 minutes. After the design pass moved styles from inline into `styles.css`, returning visitors got new HTML with the old cached stylesheet and the layout broke.
+- Fix: `src/_data/build.js` stamps the build time, and the stylesheet and script links carry `?v={{ build.version }}`. Every deploy now forces a fresh fetch. Keep this in place whenever styles move between templates and the stylesheet.
 
 ### Design pass (shipped)
 
