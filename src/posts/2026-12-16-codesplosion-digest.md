@@ -1,12 +1,14 @@
 ---
 layout: layouts/post.njk
-title: "Codesplosion Digest"
+title: "Case Study"
 date: 2026-12-16
 categories:
-  - Case Study
+  - AI Strategy
 featured_image: /assets/images/featured/codesplosion-digest.png
 excerpt: "A personal web app that puts my meetings, email and tasks on one page each morning, and how I built it so the AI stays honest."
 ---
+
+## Codesplosion Digest
 
 **What it is.** A personal web app that puts my meetings, email and tasks on one page each morning.
 
