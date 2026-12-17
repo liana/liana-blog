@@ -19,6 +19,7 @@ width: max-w-5xl
 </div>
 
 {% include "components/track-record.njk" %}
+{% include "components/featured.njk" %}
 
 
 </div>

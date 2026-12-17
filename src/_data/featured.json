@@ -1,0 +1,30 @@
+[
+  {
+    "title": "From Broadway to Engineering to Product with Liana Leahy",
+    "description": "Scott Hanselman discusses Liana Leahy's career transition from Broadway into technology fields.",
+    "source": "Podcast - Hanselminutes",
+    "url": "https://hanselminutes.com/833/from-broadway-to-engineering-to-product-with-liana-leahy",
+    "image": "/assets/images/featured-media/broadway-to-engineering.jpg"
+  },
+  {
+    "title": "Mbta.com listens and learns from you",
+    "description": "An exploration of user research and product strategy applied to improving the MBTA website.",
+    "source": "Article - Medium",
+    "url": "https://medium.com/@lleahy/how-mbta-com-listens-and-learns-from-you-2ad53664b52f",
+    "image": "/assets/images/featured-media/mbta-article.jpg"
+  },
+  {
+    "title": "My Journey through Deprecations",
+    "description": "A musical performance about deprecated code, presented at Boston's Wicked Good Ruby conference.",
+    "source": "Video - YouTube",
+    "url": "https://www.youtube.com/watch?v=BX-xcaJH6AA",
+    "image": "/assets/images/featured-media/deprecations-video.jpeg"
+  },
+  {
+    "title": "From engineering to product",
+    "description": "Amal and KBall interview Liana Leahy regarding her professional evolution from software engineering to product management.",
+    "source": "Podcast - Changelog",
+    "url": "https://changelog.com/jsparty/203",
+    "image": "/assets/images/featured-media/js-party-podcast.webp"
+  }
+]

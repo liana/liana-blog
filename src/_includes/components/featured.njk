@@ -1,0 +1,18 @@
+{#- Talks and interviews: podcasts, articles and videos featuring Liana. Data: src/_data/featured.json.
+    Included from Markdown, so every tag trims whitespace: a blank line would end the HTML block and turn the rest into a code block. -#}
+<section class="not-prose" style="clear: both; margin-top: 4rem;">
+<p class="home-eyebrow">Talks and interviews</p>
+<h2 class="home-h2">Featured</h2>
+<div class="home-grid home-grid-4 reveal-stagger">
+{%- for f in featured %}
+<div class="post-card reveal">
+<img src="{{ f.image }}" alt="" style="width: 100%; height: 10rem; object-fit: cover;">
+<div style="padding: 1.25rem;">
+<h3 style="font-size: 1.05rem; line-height: 1.4; margin-bottom: 0.6rem;"><a href="{{ f.url }}" target="_blank" rel="noopener noreferrer" style="color: #1A1A1A;">{{ f.title }}</a></h3>
+<p style="font-size: 0.9rem; line-height: 1.55; color: #57534E; margin-bottom: 0.75rem;">{{ f.description }}</p>
+<span style="font-size: 0.8rem; color: #78716C;">{{ f.source }}</span>
+</div>
+</div>
+{%- endfor %}
+</div>
+</section>

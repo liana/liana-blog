@@ -33,7 +33,8 @@ The homepage is the consultancy landing page; the blog lives at `/blog/` as thou
 
 Page copy lives in data files; the templates only render it:
 
-- `src/_data/home.json` (homepage, `src/index.njk`): `hero` (two-line headline, each array item one line that never wraps, plus a one-line `tagline`) and `featured` (talks and interviews)
+- `src/_data/home.json` (homepage, `src/index.njk`): `hero` (two-line headline, each array item one line that never wraps, plus a one-line `tagline`)
+- `src/_data/featured.json` (About page, via `components/featured.njk`): talks and interviews, below the testimonials
 - `src/_data/engagements.json` (Engagements page, `src/engagements.njk`): `offers` (name, promise, deliverables, and an empty `price` slot that renders when filled) and `caseStudy` (the Digest summary, screenshot and the build record `ledger` with its closing line)
 - `src/_data/testimonials.json` (About page, via `components/track-record.njk`): one row per past company, each with its recommendation quotes
 - `src/_data/site.json`: `cta`, the intro-call button label and link (a mailto until a booking link exists), shared by the hero and `components/cta.njk`
