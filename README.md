@@ -31,14 +31,12 @@ Brand colors in `tailwind.config.js`:
 
 The homepage is the consultancy landing page; the blog lives at `/blog/` as thought-leadership proof.
 
-All homepage copy lives in `src/_data/home.json` and `src/index.njk` only renders it:
+Page copy lives in data files; the templates only render it:
 
-- `hero`: two-line headline (each array item is one line that never wraps)
-- `cta`: the intro-call button label and link (a mailto until a booking link exists)
-- `engagements`: name, promise, deliverables, and an empty `price` slot that renders when filled
-- `caseStudy`: the Digest summary, screenshot and the build record (`ledger`) with its closing line
-- `results`: one row per past company, each with its recommendation quotes
-- `featured`: talks and interviews
+- `src/_data/home.json` (homepage, `src/index.njk`): `hero` (two-line headline, each array item one line that never wraps, plus a one-line `tagline`) and `featured` (talks and interviews)
+- `src/_data/engagements.json` (Engagements page, `src/engagements.njk`): `offers` (name, promise, deliverables, and an empty `price` slot that renders when filled) and `caseStudy` (the Digest summary, screenshot and the build record `ledger` with its closing line)
+- `src/_data/testimonials.json` (About page, via `components/track-record.njk`): one row per past company, each with its recommendation quotes
+- `src/_data/site.json`: `cta`, the intro-call button label and link (a mailto until a booking link exists), shared by the hero and `components/cta.njk`
 
 The hero logo is `src/assets/images/hero-logo.png`; the hero background matches its paper tone (`#F9F3E5`).
 
@@ -69,11 +67,12 @@ src/
 ├── _data/site.json        # Title, navigation, social links
 ├── _includes/
 │   ├── layouts/           # base, post, page
-│   └── components/        # header, footer, post-card
+│   └── components/        # header, footer, post-card, cta, track-record
 ├── posts/                 # Blog posts (Markdown)
 ├── pages/                 # Static pages (About)
 ├── assets/css/            # Tailwind source
 ├── index.njk              # Homepage
+├── engagements.njk        # Engagements page
 └── blog.njk               # Blog listing with pagination
 ```
 
