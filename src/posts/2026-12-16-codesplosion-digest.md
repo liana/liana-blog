@@ -68,4 +68,4 @@ The first five steps kept the code Claude wrote clear and tested, and the last t
 
 ## Want this for your team?
 
-This is the same process I bring to you. <a href="https://calendly.com/codesplosion" target="_blank" rel="noopener">Book a 30-minute intro call</a>.
+This is the same process I bring to you. <a href="https://calendly.com/codesplosion/30min" target="_blank" rel="noopener">Book a 30-minute intro call</a>.
