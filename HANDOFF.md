@@ -20,6 +20,7 @@ codesplosion.com now opens on a consultancy homepage for Codesplosion; the blog 
 - Case study post `src/posts/2026-12-16-codesplosion-digest.md` (text from the Pippin draft, EXTRA! illustration as the featured image, resized screenshots).
 - Header is responsive (stacks on phones). Nav: Engagements, Blog, About. Resume removed from the menu; `/resume/` forwards to the Google Doc.
 - About page: Amazon role moved into the career paragraph as past work.
+- Case study reworked into one story: problem, what I built, how I measure success (goals table), the hard question (the code Claude wrote vs. the model the app calls), how I built it (five build steps, then three model steps ending with evals over time). Newsletter pages and build costs removed. Pippin draft and post are in sync: https://pippin.amazon.dev/docs/K3Kh0AsoSpEFzK/case-study-codesplosion-digest
 
 ### Open loops
 
@@ -31,6 +32,7 @@ codesplosion.com now opens on a consultancy homepage for Codesplosion; the blog 
 ### Contextual intent
 
 - No build costs on the site: showing token cost would undercut consulting prices; the build record shows what each step caught instead.
+- Case study edits: change Pippin and the post together, and re-read the whole post after any change so nothing repeats and terms are explained before they're used.
 - Plain language throughout: buyers don't know AI jargon (PRD, evals, gates); keep copy in their terms.
 - Testimonials sit with the company they came from so each result has its own evidence. Dave Barker's quote came from email and is approved for use.
 - The logo is a cutout, not a generated asset; three small outline segments were redrawn where the fish bubble, bowl splash and thought bubble overlapped.

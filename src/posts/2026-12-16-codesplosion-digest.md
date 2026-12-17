@@ -25,9 +25,9 @@ Each morning the Today page lays out my meetings. Every meeting gets a dossier w
   <figcaption style="font-size: 0.9rem; color: #78716C; text-align: center; margin-top: 0.6rem;">The Today page, with each feature numbered. All data is made up. Click to open full size.</figcaption>
 </figure>
 
-## How I'll measure success
+## How I measure success
 
-I set the goals before any design work, so every later decision had something to answer to. Each goal has a starting point and a target, and the app records most of them itself, so I never keep score by hand.
+I set the goals before any design work, so every later decision had something to answer to. Each goal has a starting point and a target, and the app records it.
 
 | Goal | Target |
 |---|---|
@@ -42,7 +42,7 @@ Two more goals keep the app itself healthy. AI spend stays at or under $1.50 a w
 
 Claude wrote the code, and the app itself uses AI to write meeting briefs. So the question I kept asking was how I'd know the AI did what it was supposed to do.
 
-I answered it the same way I would for a client, by treating it as two separate problems. The first is the code Claude wrote, which has to be clear, tested and easy to maintain, because I'll be the one changing it later. The second is the model the app calls while it runs, which has to return what we expect every time, without making things up. Plain code does most of the work, and the model gets only two jobs, writing each meeting's brief and drafting tomorrow's priority, which also keeps the app cheap to run.
+I answered it the same way I would for a client, by treating it as two separate problems. The first is the code Claude wrote, which has to be clear, tested and easy to maintain, because I'll be the one changing it later. The second is the model the app calls while it runs, which has to return what we expect every time, without making things up. Deterministic code does most of the work, and the model gets only two jobs, writing each meeting's brief and drafting tomorrow's priority, which also keeps the app cheap to run.
 
 ## How I built it
 
