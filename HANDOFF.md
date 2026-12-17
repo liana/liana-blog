@@ -27,8 +27,13 @@
 ### Open loops
 
 - Featured still sits on the homepage. The Dec 16 note to move it to About still stands.
-- Homepage meta description in `src/index.njk` still says "Codesplosion helps teams plan, build and run AI products they can trust." Proposed: align it with the tagline.
-- Design review proposals, not yet approved: (1) same label-plus-heading opening on Blog and About as Engagements, (2) page titles one size larger than section headings, (3) widen About so it lines up with the logo, (4) "Read More" to "Read more", (5) match post card and Featured card styles.
+
+### Design pass (shipped)
+
+- Homepage meta description matches the hero tagline.
+- Engagements, Blog and About open the same way: a small label over a `.page-title` heading (Work with me / Engagements, Writing / Blog, About / Liana Leahy), at the same height on the page. `.page-title` is one step larger than section headings (`.home-h2`).
+- About uses the same width as the header (`width: max-w-5xl` in its front matter; `layouts/page.njk` defaults to `max-w-4xl` for the other text pages).
+- Post cards say "Read more". Featured cards use the post card style.
 
 ---
 

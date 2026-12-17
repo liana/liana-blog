@@ -1,7 +1,7 @@
 ---
 layout: layouts/base.njk
 title: Home
-description: "The AI explosion is here. Let's make it work for you. Codesplosion helps teams plan, build and run AI products they can trust."
+description: "The AI explosion is here. Let's make it work for you. We help teams plan, build and launch responsible AI that works."
 ---
 {# Homepage copy lives in src/_data/home.json, the call to action in site.json. This template only renders it. #}
 <style>
@@ -54,7 +54,7 @@ description: "The AI explosion is here. Let's make it work for you. Codesplosion
     <h2 class="home-h2">Featured</h2>
     <div class="home-grid home-grid-4 reveal-stagger">
       {% for f in home.featured %}
-      <div class="home-card reveal" style="padding: 0; overflow: hidden;">
+      <div class="post-card reveal">
         <img src="{{ f.image }}" alt="" style="width: 100%; height: 10rem; object-fit: cover;">
         <div style="padding: 1.25rem;">
           <h3 style="font-size: 1.05rem; line-height: 1.4; margin-bottom: 0.6rem;"><a href="{{ f.url }}" target="_blank" rel="noopener noreferrer" style="color: #1A1A1A;">{{ f.title }}</a></h3>

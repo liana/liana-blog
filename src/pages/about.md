@@ -2,9 +2,12 @@
 layout: layouts/page.njk
 title: About
 permalink: /about/
+width: max-w-5xl
 ---
 
 <div class="prose prose-lg max-w-none">
+
+<div class="not-prose"><p class="home-eyebrow">About</p><h1 class="page-title">Liana Leahy</h1></div>
 
 <p class="text-xl text-gray-600 leading-relaxed mb-8 animate-fade-in-up animate-delay-2">Outcome-first product leadership for complex technical environments. Specializing in the orchestration of agentic systems and the ethical governance of AI.</p>
 
