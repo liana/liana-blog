@@ -8,22 +8,27 @@
 
 ---
 
-## Dec 17, 2026: Testimonials move to the About page
+## Dec 17, 2026: Testimonials to About, new Engagements page, hero tagline
 
 ### Completed
 
 - "What colleagues say" (Track record) moved from the homepage to the About page, under the bio. Markup is `src/_includes/components/track-record.njk`, data is `src/_data/testimonials.json` (moved out of `home.json`).
-- `.record-*`, `.home-eyebrow`, `.home-h2` and `.home-link` styles moved from the homepage's inline `<style>` to `src/assets/css/tailwind.css` so both pages share them.
-- Homepage order is now: hero, Engagements, case study, Recent posts, Featured, CTA.
+- Shared section, card, button, build record and quote styles moved from the homepage's inline `<style>` to `src/assets/css/tailwind.css`. Only the hero styles stay inline in `src/index.njk`.
+- New Engagements page at `/engagements/` (`src/engagements.njk`) holds the four engagement cards and the Digest case study with the build record. The Engagements menu item links there. Data is `src/_data/engagements.json`.
+- Homepage is now: hero, Recent posts, Featured, closing CTA. The CTA is one component (`components/cta.njk`) used by the homepage and Engagements; its label and link live in `site.json` as `cta`.
+- Hero tagline added under the headline: "We help teams plan, build and launch responsible AI that works." The hero image column shrank from 26rem to 23rem so the tagline fits on one line on laptops (checked at 1024, 1280 and 1440 px).
 
 ### Contextual intent
 
 - The quotes name Liana, which reads as confusing on the Codesplosion homepage. On About they sit next to her bio, where the name makes sense.
 - The component is included from Markdown, so every Nunjucks tag in it trims whitespace. A blank line would end the HTML block and render the rest as a code block.
+- Tagline wording was settled over many rounds. Rejected: "Codesplosion helps" (the name already appears in the logo and the hero image), "I", "Let us", "Helping", "Offering" (flat), "ethical AI" alone (not strategic enough), "thoughtful AI" (bland), "defensible", "trusted" (too strong), "useful". "Responsible" covers ethics in terms healthcare buyers and boards use, and "that works" echoes the headline's "Let's make it work for you."
 
 ### Open loops
 
 - Featured still sits on the homepage. The Dec 16 note to move it to About still stands.
+- Homepage meta description in `src/index.njk` still says "Codesplosion helps teams plan, build and run AI products they can trust." Proposed: align it with the tagline.
+- Design review proposals, not yet approved: (1) same label-plus-heading opening on Blog and About as Engagements, (2) page titles one size larger than section headings, (3) widen About so it lines up with the logo, (4) "Read More" to "Read more", (5) match post card and Featured card styles.
 
 ---
 

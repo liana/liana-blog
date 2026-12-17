@@ -3,56 +3,20 @@ layout: layouts/base.njk
 title: Home
 description: "The AI explosion is here. Let's make it work for you. Codesplosion helps teams plan, build and run AI products they can trust."
 ---
-{# All homepage copy lives in src/_data/home.json. This template only renders it. #}
+{# Homepage copy lives in src/_data/home.json, the call to action in site.json. This template only renders it. #}
 <style>
-  .home-wrap { max-width: 64rem; margin: 0 auto; padding: 0 1rem; }
-  .home-section { padding: 4.5rem 0; border-top: 1px solid #E7E5E4; }
-  .home-btn { display: inline-block; background: #1B4332; color: #FFFFFF; padding: 0.85rem 1.5rem; border-radius: 0.5rem; font-weight: 600; font-size: 1.05rem; transition: background-color 0.2s ease; }
-  .home-btn:hover { background: #2D6A4F; color: #FFFFFF; }
-  .home-btn:focus-visible, .home-card a:focus-visible { outline: 3px solid #2D6A4F; outline-offset: 3px; }
-  .home-grid { display: grid; gap: 1.5rem; grid-template-columns: 1fr; }
-  @media (min-width: 768px) { .home-grid-2 { grid-template-columns: 1fr 1fr; } .home-grid-3 { grid-template-columns: repeat(3, 1fr); } .home-grid-4 { grid-template-columns: repeat(4, 1fr); } .home-grid-case { grid-template-columns: 2fr 3fr; } }
-  .home-deliverables { margin: 0 0 0.25rem; padding: 0; list-style: none; }
-  .home-deliverables li { position: relative; padding-left: 1.4rem; margin-bottom: 0.6rem; line-height: 1.55; color: #44403C; }
-  .home-deliverables li::before { content: ""; position: absolute; left: 0.1rem; top: 0.55rem; width: 0.55rem; height: 0.55rem; border: 2px solid #2D6A4F; border-radius: 2px; }
-  .home-card { background: #FFFFFF; border: 1px solid #E7E5E4; border-radius: 0.5rem; padding: 1.75rem; }
-
-  .case-shot { display: block; border-radius: 0.6rem; overflow: hidden; border: 1px solid #D6D3D1; box-shadow: 0 12px 30px -12px rgba(27, 67, 50, 0.35); transform: rotate(-1.2deg); transition: transform 0.3s ease; }
-  .case-shot:hover { transform: rotate(0deg) translateY(-3px); }
-  .case-shot:focus-visible { outline: 3px solid #2D6A4F; outline-offset: 4px; }
-  .case-shot img { display: block; width: 100%; height: auto; }
-  @media (prefers-reduced-motion: reduce) { .case-shot, .case-shot:hover { transform: none; transition: none; } }
-
   /* Hero with brand mark: mark beside the text on wide screens, small above it on phones */
   .hero-grid { display: grid; gap: 1.5rem; grid-template-columns: 1fr; align-items: center; }
   .hero-mark { width: 18rem; grid-row: 1; }
-  @media (min-width: 900px) { .hero-grid { grid-template-columns: 1fr 26rem; gap: 3rem; } .hero-mark { width: 100%; grid-row: auto; } }
+  @media (min-width: 900px) { .hero-grid { grid-template-columns: 1fr 23rem; gap: 3rem; } .hero-mark { width: 100%; grid-row: auto; } }
   /* Headline: each sentence on its own line, sized so neither line wraps */
-  .hero-title { font-weight: 700; font-family: Merriweather, Georgia, serif; font-size: clamp(1.35rem, 6.2vw, 2.6rem); line-height: 1.25; color: #1A1A1A; margin: 0 0 2rem; }
+  .hero-title { font-weight: 700; font-family: Merriweather, Georgia, serif; font-size: clamp(1.35rem, 6.2vw, 2.6rem); line-height: 1.25; color: #1A1A1A; margin: 0 0 1rem; }
+  .hero-tagline { font-size: 1.15rem; line-height: 1.6; color: #44403C; margin: 0 0 2rem; }
   .hero-title span { display: block; white-space: nowrap; color: inherit; font-weight: inherit; }
   @media (min-width: 900px) { .hero-title { font-size: clamp(1.7rem, 3.3vw, 2.6rem); } }
   .hero-burst { display: block; width: 100%; height: auto; -webkit-mask-image: linear-gradient(to left, transparent 0, #000 12%), linear-gradient(to bottom, transparent 0, #000 10%, #000 90%, transparent 100%); -webkit-mask-composite: source-in; mask-image: linear-gradient(to left, transparent 0, #000 12%), linear-gradient(to bottom, transparent 0, #000 10%, #000 90%, transparent 100%); mask-composite: intersect; animation: burst-pop 0.6s cubic-bezier(.2,1.4,.4,1) both; animation-delay: 0.15s; }
   @keyframes burst-pop { from { opacity: 0; transform: scale(0.7) rotate(-6deg); } to { opacity: 1; transform: none; } }
   @media (prefers-reduced-motion: reduce) { .hero-burst { animation: none; } }
-
-  /* Signature: the build record, set like an itemized invoice */
-  .ledger { font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace; font-size: 0.95rem; color: #1A1A1A; background: #FFFFFF; border: 1px solid #1B4332; border-radius: 0.5rem; padding: 1.5rem 1.75rem; }
-  .ledger-head, .ledger-row, .ledger-total { display: grid; grid-template-columns: 11rem 1fr; gap: 1rem; padding: 0.7rem 0; }
-  .ledger-head { font-size: 0.75rem; letter-spacing: 0.1em; text-transform: uppercase; color: #57534E; border-bottom: 1px solid #1B4332; }
-  .ledger-row { border-bottom: 1px dashed #D6D3D1; }
-  .ledger-total { border-top: 2px solid #1B4332; margin-top: 0.25rem; font-weight: 700; }
-  .ledger-caught { font-family: Inter, system-ui, sans-serif; color: #44403C; line-height: 1.55; }
-  .ledger-row span, .ledger-total span, .ledger-head span { color: inherit; }
-  .ledger.is-printing .ledger-row, .ledger.is-printing .ledger-total { opacity: 0; transform: translateY(-6px); }
-  .ledger .ledger-row, .ledger .ledger-total { transition: opacity 0.35s ease, transform 0.35s ease; }
-  .ledger .is-printed { opacity: 1 !important; transform: none !important; }
-  .ledger-total.is-printed { animation: ledger-stamp 0.5s ease-out; }
-  @keyframes ledger-stamp { 0% { background: rgba(45, 106, 79, 0.18); } 100% { background: transparent; } }
-  @media (max-width: 560px) {
-    .ledger { padding: 1rem; font-size: 0.85rem; }
-    .ledger-head, .ledger-row, .ledger-total { grid-template-columns: 1fr; gap: 0.25rem; }
-    .ledger-head span + span { display: none; }
-  }
 </style>
 
 {# Hero: headline and button on the left, logo on the right #}
@@ -61,57 +25,10 @@ description: "The AI explosion is here. Let's make it work for you. Codesplosion
     <div class="hero-grid">
       <div>
         <h1 class="animate-fade-in-up hero-title">{% for line in home.hero.headline %}<span>{{ line }}</span>{% endfor %}</h1>
-        <a href="{{ home.cta.href }}" class="home-btn">{{ home.cta.label }}</a>
+        <p class="animate-fade-in-up animate-delay-2 hero-tagline">{{ home.hero.tagline }}</p>
+        <a href="{{ site.cta.href }}" class="home-btn">{{ site.cta.label }}</a>
       </div>
       <div class="hero-mark"><img src="/assets/images/hero-logo.png" alt="A friendly comic-book robot presenting a CODESPLOSION starburst" width="936" height="640" class="hero-burst"></div>
-    </div>
-  </div>
-</section>
-
-{# Engagements #}
-<section id="work" class="home-section">
-  <div class="home-wrap">
-    <p class="home-eyebrow">Work with me</p>
-    <h2 class="home-h2">Engagements</h2>
-    <div class="home-grid home-grid-2 reveal-stagger">
-      {% for item in home.engagements %}
-      <div class="home-card reveal" style="display: flex; flex-direction: column;">
-        <h3 style="font-size: 1.3rem; color: #1A1A1A; margin-bottom: 0.6rem;">{{ item.name }}</h3>
-        <p style="line-height: 1.65; color: #44403C; margin-bottom: 1.25rem;">{{ item.promise }}</p>
-        <p class="home-eyebrow" style="margin-bottom: 0.5rem;">What you get</p>
-        <ul class="home-deliverables">
-          {% for d in item.deliverables %}<li>{{ d }}</li>{% endfor %}
-        </ul>
-        <p style="margin-top: auto; padding-top: 1.25rem; border-top: 1px solid #E7E5E4;">
-          {% if item.price %}<span style="font-weight: 600; color: #1A1A1A; margin-right: 1rem;">{{ item.price }}</span>{% endif %}
-          <a href="mailto:info@codesplosion.com?subject={{ ('Scope and pricing: ' + item.name) | urlencode }}" class="home-link">Scope and pricing &rarr;</a>
-        </p>
-      </div>
-      {% endfor %}
-    </div>
-  </div>
-</section>
-
-{# Case study with the build record #}
-<section class="home-section" style="background: #FAFAF9;">
-  <div class="home-wrap">
-    <p class="home-eyebrow">Case study</p>
-    <h2 class="home-h2">{{ home.caseStudy.title }}</h2>
-    <div class="home-grid home-grid-case" style="gap: 3rem; align-items: start;">
-      <div>
-        <a href="{{ home.caseStudy.url }}" class="case-shot" aria-label="Read the Codesplosion Digest case study">
-          <img src="{{ home.caseStudy.image }}" alt="{{ home.caseStudy.imageAlt }}" width="{{ home.caseStudy.imageWidth }}" height="{{ home.caseStudy.imageHeight }}" loading="lazy">
-        </a>
-        <p style="font-size: 1.1rem; line-height: 1.7; color: #44403C; margin: 1.5rem 0;">{{ home.caseStudy.summary }}</p>
-        <a href="{{ home.caseStudy.url }}" class="home-link">Read the case study &rarr;</a>
-      </div>
-      <div class="ledger" data-ledger role="table" aria-label="Build record: what each step caught">
-        <div class="ledger-head" role="row"><span role="columnheader">Step</span><span role="columnheader">What it caught</span></div>
-        {% for row in home.caseStudy.ledger %}
-        <div class="ledger-row" role="row"><span role="cell">{{ loop.index }}. {{ row.step }}</span><span role="cell" class="ledger-caught">{{ row.caught }}</span></div>
-        {% endfor %}
-        <div class="ledger-total" role="row"><span role="cell" style="grid-column: 1 / -1;">{{ home.caseStudy.ledgerResult }}</span></div>
-      </div>
     </div>
   </div>
 </section>
@@ -150,11 +67,4 @@ description: "The AI explosion is here. Let's make it work for you. Codesplosion
   </div>
 </section>
 
-{# Closing call to action #}
-<section class="home-section" style="text-align: center;">
-  <div class="home-wrap">
-    <h2 class="home-h2" style="margin-bottom: 1.25rem;">Building an AI product?</h2>
-    <p style="font-size: 1.1rem; color: #44403C; margin-bottom: 2rem;">Tell me what you're building and where it's stuck.</p>
-    <a href="{{ home.cta.href }}" class="home-btn">{{ home.cta.label }}</a>
-  </div>
-</section>
+{% include "components/cta.njk" %}

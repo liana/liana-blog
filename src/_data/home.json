@@ -1,74 +1,7 @@
 {
   "hero": {
-    "headline": ["The AI explosion is here.", "Let's make it work for you."]
-  },
-  "cta": {
-    "label": "Set up an intro call",
-    "href": "mailto:info@codesplosion.com?subject=Intro%20call"
-  },
-  "engagements": [
-    {
-      "name": "Idea to Launched Product",
-      "promise": "I turn your idea into a clear plan and a working first version that keeps working once real customers use it.",
-      "deliverables": [
-        "A written plan of what the product will and won't do, so the build stays focused and on budget",
-        "Clickable screens you can try before anything is built, while changes are still cheap",
-        "The product delivered in working pieces, so you see progress at every step and problems surface early",
-        "Built-in tests for every AI feature, so you know its answers are accurate before your customers see them"
-      ],
-      "price": ""
-    },
-    {
-      "name": "AI That Pays for Itself",
-      "promise": "Put AI and agents where they cut real cost or time, and skip the places they only add risk.",
-      "deliverables": [
-        "A review of where AI could save your team time or money, ranked by payoff and risk",
-        "A clear recommendation to build, buy or skip for each one",
-        "A simple way to measure whether each AI tool is actually working",
-        "A written roadmap and a walkthrough call"
-      ],
-      "price": ""
-    },
-    {
-      "name": "AI Governance Setup",
-      "promise": "Ground rules that let your team use AI coding tools without losing control of your product.",
-      "deliverables": [
-        "Written rules the AI follows every time, like asking before it changes anything",
-        "One automatic check that every change has to pass before it's accepted",
-        "A second review of every change, so mistakes get caught before they ship",
-        "Tests that catch an AI feature giving wrong answers before your customers do"
-      ],
-      "price": ""
-    },
-    {
-      "name": "Fractional AI Product Lead",
-      "promise": "An experienced product leader for your AI work, part time, without a full-time hire.",
-      "deliverables": [
-        "A roadmap that ties AI work to business results",
-        "Clear requirements your engineers can build from",
-        "Launch planning and safe-use policies for AI",
-        "A direct line between working sessions"
-      ],
-      "price": ""
-    }
-  ],
-  "caseStudy": {
-    "title": "Codesplosion Digest",
-    "summary": "A daily workspace app that puts meetings, email, tasks and news on one page, with AI briefs checked word for word against their sources. It was built by an AI coding assistant under the same rules and checks offered here.",
-    "url": "/posts/2026-12-16-codesplosion-digest/",
-    "image": "/assets/images/case-studies/digest-dossier.jpg",
-    "imageWidth": 685,
-    "imageHeight": 570,
-    "imageAlt": "A meeting dossier from Codesplosion Digest, showing the attendees, an AI brief, recent email and the organization's news. All data is made up.",
-    "ledger": [
-      { "step": "Rules before code", "caught": "The AI asks before it changes anything, and every change passes one automatic check." },
-      { "step": "Plan one piece at a time", "caught": "A written list of features we agreed not to build kept the project from growing out of control." },
-      { "step": "Check every outside service", "caught": "Several services behaved differently than planned. We caught it before any code depended on them." },
-      { "step": "Try the screens first", "caught": "Clicking through rough versions of the screens changed the layout and cut a feature, while changes were still cheap." },
-      { "step": "Build in small working pieces", "caught": "An independent reviewer caught bugs the builders missed, and each fix came with a test." },
-      { "step": "Test it by hand", "caught": "Real use found unclear save messages and controls that behaved differently." }
-    ],
-    "ledgerResult": "Shipped. A product people want, where AI mistakes get caught by the process not by your customers."
+    "headline": ["The AI explosion is here.", "Let's make it work for you."],
+    "tagline": "We help teams plan, build and launch responsible AI that works."
   },
   "featured": [
     {

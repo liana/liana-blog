@@ -13,8 +13,12 @@
   },
   "resumeUrl": "https://docs.google.com/document/d/1rWNjSOHBal4F_Ob9XbsSx1HcDxP8DthBwrQgMiM5pqI/edit?usp=sharing",
   "navigation": [
-    { "title": "Engagements", "url": "/#work" },
+    { "title": "Engagements", "url": "/engagements/" },
     { "title": "Blog", "url": "/blog/" },
     { "title": "About", "url": "/about/" }
-  ]
+  ],
+  "cta": {
+    "label": "Set up an intro call",
+    "href": "mailto:info@codesplosion.com?subject=Intro%20call"
+  }
 }

@@ -21,7 +21,7 @@ document.addEventListener('DOMContentLoaded', () => {
   });
 });
 
-// Build record on the homepage: rows print in one at a time when the record
+// Build record on the Engagements page: rows print in one at a time when the record
 // scrolls into view. Without JS or with reduced motion, the finished record
 // shows as-is.
 document.addEventListener('DOMContentLoaded', () => {

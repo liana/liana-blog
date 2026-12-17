@@ -1,0 +1,56 @@
+---
+layout: layouts/base.njk
+title: Engagements
+permalink: /engagements/
+description: "Four ways to work with Codesplosion, and a case study of an AI product built under the same rules and checks."
+---
+{# Engagements copy lives in src/_data/engagements.json, the call to action in site.json. This template only renders it. #}
+{# Engagements #}
+<section class="home-section" style="border-top: 0;">
+  <div class="home-wrap">
+    <p class="home-eyebrow">Work with me</p>
+    <h1 class="home-h2">Engagements</h1>
+    <div class="home-grid home-grid-2 reveal-stagger">
+      {% for item in engagements.offers %}
+      <div class="home-card reveal" style="display: flex; flex-direction: column;">
+        <h3 style="font-size: 1.3rem; color: #1A1A1A; margin-bottom: 0.6rem;">{{ item.name }}</h3>
+        <p style="line-height: 1.65; color: #44403C; margin-bottom: 1.25rem;">{{ item.promise }}</p>
+        <p class="home-eyebrow" style="margin-bottom: 0.5rem;">What you get</p>
+        <ul class="home-deliverables">
+          {% for d in item.deliverables %}<li>{{ d }}</li>{% endfor %}
+        </ul>
+        <p style="margin-top: auto; padding-top: 1.25rem; border-top: 1px solid #E7E5E4;">
+          {% if item.price %}<span style="font-weight: 600; color: #1A1A1A; margin-right: 1rem;">{{ item.price }}</span>{% endif %}
+          <a href="mailto:info@codesplosion.com?subject={{ ('Scope and pricing: ' + item.name) | urlencode }}" class="home-link">Scope and pricing &rarr;</a>
+        </p>
+      </div>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+{# Case study with the build record #}
+<section class="home-section" style="background: #FAFAF9;">
+  <div class="home-wrap">
+    <p class="home-eyebrow">Case study</p>
+    <h2 class="home-h2">{{ engagements.caseStudy.title }}</h2>
+    <div class="home-grid home-grid-case" style="gap: 3rem; align-items: start;">
+      <div>
+        <a href="{{ engagements.caseStudy.url }}" class="case-shot" aria-label="Read the Codesplosion Digest case study">
+          <img src="{{ engagements.caseStudy.image }}" alt="{{ engagements.caseStudy.imageAlt }}" width="{{ engagements.caseStudy.imageWidth }}" height="{{ engagements.caseStudy.imageHeight }}" loading="lazy">
+        </a>
+        <p style="font-size: 1.1rem; line-height: 1.7; color: #44403C; margin: 1.5rem 0;">{{ engagements.caseStudy.summary }}</p>
+        <a href="{{ engagements.caseStudy.url }}" class="home-link">Read the case study &rarr;</a>
+      </div>
+      <div class="ledger" data-ledger role="table" aria-label="Build record: what each step caught">
+        <div class="ledger-head" role="row"><span role="columnheader">Step</span><span role="columnheader">What it caught</span></div>
+        {% for row in engagements.caseStudy.ledger %}
+        <div class="ledger-row" role="row"><span role="cell">{{ loop.index }}. {{ row.step }}</span><span role="cell" class="ledger-caught">{{ row.caught }}</span></div>
+        {% endfor %}
+        <div class="ledger-total" role="row"><span role="cell" style="grid-column: 1 / -1;">{{ engagements.caseStudy.ledgerResult }}</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+{% include "components/cta.njk" %}
