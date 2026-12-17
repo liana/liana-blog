@@ -1,8 +1,9 @@
-{# Closing call to action, shared by the homepage and Engagements. Data: site.cta in src/_data/site.json #}
+{# Closing call to action, shared by the homepage and Engagements. Data: site.cta in src/_data/site.json.
+   Set ctaPlace before including; it becomes utm_content so Calendly shows which button a booking came from. #}
 <section class="home-section" style="text-align: center;">
   <div class="home-wrap">
     <h2 class="home-h2" style="margin-bottom: 1.25rem;">Building an AI product?</h2>
     <p style="font-size: 1.1rem; color: #44403C; margin-bottom: 2rem;">Tell me what you're building and where it's stuck.</p>
-    <a href="{{ site.cta.href }}" class="home-btn" target="_blank" rel="noopener">{{ site.cta.label }}</a>
+    <a href="{{ site.cta.href }}?{{ site.cta.utm }}&amp;utm_content={{ ctaPlace }}" class="home-btn" target="_blank" rel="noopener">{{ site.cta.label }}</a>
   </div>
 </section>

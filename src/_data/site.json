@@ -17,6 +17,7 @@
   ],
   "cta": {
     "label": "Set up an intro call",
-    "href": "https://calendly.com/codesplosion/30min"
+    "href": "https://calendly.com/codesplosion/30min",
+    "utm": "utm_source=codesplosion.com&utm_medium=website"
   }
 }
