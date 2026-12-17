@@ -40,7 +40,7 @@ All homepage copy lives in `src/_data/home.json` and `src/index.njk` only render
 - `results`: one row per past company, each with its recommendation quotes
 - `featured`: talks and interviews
 
-The hero logo `src/assets/images/codesplosion-burst.png` is cut from the AI Goldfish illustration with a transparent background.
+The hero logo is `src/assets/images/hero-logo.png`; the hero background matches its paper tone (`#F9F3E5`).
 
 `/resume/` forwards to the Google Doc in `site.json` (`resumeUrl`); it is not in the menu.
 
