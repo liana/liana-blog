@@ -22,6 +22,9 @@ jobs:
       - name: Install dependencies
         run: npm ci
 
+      - name: Secret check
+        run: npm test && npm run check:secrets
+
       - name: Build site
         run: npm run build
         env:

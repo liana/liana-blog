@@ -6,6 +6,7 @@ Consultancy site and blog at codesplosion.com. Built with Eleventy and Tailwind 
 
 ```bash
 npm install
+npm run hooks   # once per clone: installs the pre-commit secret check
 npm run dev
 ```
 
@@ -88,3 +89,7 @@ src/
 Pushes to `main` trigger GitHub Actions which builds and deploys via FTP.
 
 Required secrets: `FTP_SERVER`, `FTP_USERNAME`, `FTP_PASSWORD`
+
+## Secrets
+
+Passwords, keys and private notes never go in git. They live in GitHub Secrets or in `private/`, which is gitignored and holds the session handoff (`private/HANDOFF.md`). The pre-commit hook refuses blocked paths (`.env`, keys, credentials files, `private/`), known key formats and password values. The deploy runs the same check on every tracked file before it builds. Rules: `scripts/secrets-rules.js`; tests: `npm test`; full check: `npm run check:secrets`.

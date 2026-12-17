@@ -3,3 +3,15 @@ _site/
 .env
 .DS_Store
 *.log
+
+# Never in git: private notes, environment files, keys and credentials
+private/
+.env.*
+!.env.example
+.envrc
+*.pem
+*.key
+*.p12
+*.pfx
+*-key.json
+*credentials*.json

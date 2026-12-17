@@ -1,0 +1,4 @@
+#!/bin/sh
+# Runs the secret check, then hands off to any machine-wide hook of the same name.
+node scripts/check-secrets.js || exit 1
+exec "$(dirname "$0")/_chain" pre-commit "$@"
