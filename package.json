@@ -22,7 +22,7 @@
   ],
   "author": "Liana Leahy",
   "license": "ISC",
-  "description": "Lyrics & Logic - A modern static blog built with 11ty and Tailwind CSS",
+  "description": "The AI explosion is here. Let's make it work for you. We help teams plan, build and launch responsible AI that works.",
   "devDependencies": {
     "@11ty/eleventy": "^3.1.2",
     "@11ty/eleventy-plugin-rss": "^2.0.4",
