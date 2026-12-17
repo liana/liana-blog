@@ -1,9 +1,29 @@
 ---
 layout: layouts/base.njk
 title: Home
+seoTitle: "Codesplosion: AI product consulting and governance"
 description: "The AI explosion is here. Let's make it work for you. We help teams plan, build and launch responsible AI that works."
 ---
 {# Homepage copy lives in src/_data/home.json, the call to action in site.json. This template only renders it. #}
+{# Structured data: tells search engines Codesplosion is a consulting business and who runs it. All values come from site.json. #}
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "ProfessionalService",
+  "name": {{ site.title | dump | safe }},
+  "url": {{ (site.url + "/") | dump | safe }},
+  "logo": {{ (site.url + "/assets/images/hero-logo.png") | dump | safe }},
+  "image": {{ (site.url + "/assets/images/hero-logo.png") | dump | safe }},
+  "description": {{ site.businessDescription | dump | safe }},
+  "email": {{ site.author.email | dump | safe }},
+  "founder": {
+    "@type": "Person",
+    "name": {{ site.author.name | dump | safe }},
+    "url": {{ (site.url + "/about/") | dump | safe }},
+    "sameAs": [{{ site.social.linkedin | dump | safe }}]
+  }
+}
+</script>
 <style>
   /* Hero with brand mark: mark beside the text on wide screens, small above it on phones */
   .hero-grid { display: grid; gap: 1.5rem; grid-template-columns: 1fr; align-items: center; }

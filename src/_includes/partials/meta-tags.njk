@@ -1,6 +1,6 @@
 <!-- Open Graph -->
 <meta property="og:site_name" content="{{ site.title }}">
-<meta property="og:title" content="{% if title %}{{ title }}{% else %}{{ site.title }}{% endif %}">
+<meta property="og:title" content="{{ seoTitle or title or site.title }}">
 <meta property="og:description" content="{% if description %}{{ description }}{% elif excerpt %}{{ excerpt }}{% else %}{{ site.description }}{% endif %}">
 <meta property="og:type" content="{% if layout == 'layouts/post.njk' %}article{% else %}website{% endif %}">
 <meta property="og:url" content="{{ site.url }}{{ page.url }}">
@@ -14,7 +14,7 @@
 
 <!-- Twitter Card -->
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="{% if title %}{{ title }}{% else %}{{ site.title }}{% endif %}">
+<meta name="twitter:title" content="{{ seoTitle or title or site.title }}">
 <meta name="twitter:description" content="{% if description %}{{ description }}{% elif excerpt %}{{ excerpt }}{% else %}{{ site.description }}{% endif %}">
 {% if featured_image %}
 <meta name="twitter:image" content="{{ site.url }}{{ featured_image }}">
