@@ -1,0 +1,58 @@
+{#- Google Analytics with an EU consent bar. Visitors whose browser timezone is in Europe see the bar and
+    Analytics loads only after Accept; everyone else loads it with no bar. The choice is kept in localStorage.
+    Analytics loads only on the live domain; elsewhere the decision is recorded on <html data-analytics> for testing.
+    ID: site.analyticsId in src/_data/site.json. Policy: src/pages/privacy.md. -#}
+{%- if site.analyticsId %}
+<div id="consent-bar" class="consent-bar" role="region" aria-label="Analytics cookies" hidden>
+  <p>This site uses Google Analytics cookies to count visits. <a href="/privacy/">Privacy</a></p>
+  <div class="consent-actions">
+    <button type="button" class="consent-accept" data-consent="granted">Accept</button>
+    <button type="button" class="consent-decline" data-consent="denied">Decline</button>
+  </div>
+</div>
+<script>
+(function () {
+  var ID = "{{ site.analyticsId }}";
+  var KEY = "cs-analytics-consent";
+  var LIVE = /(^|\.)codesplosion\.com$/.test(location.hostname);
+  var root = document.documentElement;
+  var bar = document.getElementById("consent-bar");
+
+  function needsConsent() {
+    var tz = "";
+    try { tz = Intl.DateTimeFormat().resolvedOptions().timeZone || ""; } catch (e) {}
+    // Unknown timezone asks, to be safe. Atlantic zones cover the Canaries, Madeira, the Azores and Iceland.
+    return !tz || /^Europe\//.test(tz) || /^Atlantic\/(Canary|Madeira|Azores|Reykjavik)$/.test(tz);
+  }
+
+  function load() {
+    root.dataset.analytics = LIVE ? "loaded" : "loaded-skipped-off-site";
+    if (!LIVE) return;
+    window.dataLayer = window.dataLayer || [];
+    window.gtag = function () { window.dataLayer.push(arguments); };
+    window.gtag("js", new Date());
+    window.gtag("config", ID);
+    var s = document.createElement("script");
+    s.async = true;
+    s.src = "https://www.googletagmanager.com/gtag/js?id=" + encodeURIComponent(ID);
+    document.head.appendChild(s);
+  }
+
+  var choice = null;
+  try { choice = localStorage.getItem(KEY); } catch (e) {}
+
+  if (!needsConsent() || choice === "granted") return load();
+  if (choice === "denied") { root.dataset.analytics = "declined"; return; }
+
+  root.dataset.analytics = "waiting";
+  bar.hidden = false;
+  bar.addEventListener("click", function (e) {
+    var value = e.target.getAttribute && e.target.getAttribute("data-consent");
+    if (!value) return;
+    try { localStorage.setItem(KEY, value); } catch (err) {}
+    bar.hidden = true;
+    if (value === "granted") load(); else root.dataset.analytics = "declined";
+  });
+})();
+</script>
+{%- endif %}

@@ -234,6 +234,19 @@
 .record-quote-minor { border-left-color: #A8A29E; }
 .record-quote-minor blockquote { font-size: 0.95rem; line-height: 1.7; }
 
+/* EU analytics consent bar (components/analytics.njk) */
+.consent-bar { position: fixed; left: 0; right: 0; bottom: 0; z-index: 50; display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 0.75rem 1.5rem; padding: 0.9rem 1rem; background: #FFFFFF; border-top: 1px solid #E7E5E4; box-shadow: 0 -6px 20px -12px rgba(27, 67, 50, 0.35); font-size: 0.95rem; color: #44403C; }
+.consent-bar[hidden] { display: none; }
+.consent-bar p { margin: 0; }
+.consent-bar a { color: #1B4332; font-weight: 600; text-decoration: underline; }
+.consent-actions { display: flex; gap: 0.5rem; }
+.consent-accept, .consent-decline { font: inherit; font-weight: 600; padding: 0.5rem 1.1rem; border-radius: 0.5rem; cursor: pointer; border: 1px solid #1B4332; }
+.consent-accept { background: #1B4332; color: #FFFFFF; }
+.consent-accept:hover { background: #2D6A4F; }
+.consent-decline { background: #FFFFFF; color: #1B4332; }
+.consent-decline:hover { background: #FAFAF9; }
+.consent-bar button:focus-visible, .consent-bar a:focus-visible { outline: 3px solid #2D6A4F; outline-offset: 3px; }
+
 /* Scroll-triggered reveal */
 .reveal {
   opacity: 0;
