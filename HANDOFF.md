@@ -1,10 +1,29 @@
 # Liana Blog - Session Handoff Document
 
-**Date:** December 16, 2026
+**Date:** December 17, 2026
 **Project:** Codesplosion blog (11ty)
 **Repository:** https://github.com/liana/liana-blog
 **Live Site:** https://codesplosion.com (lianaleahy.com permanently redirects here)
 **Status:** ✅ Complete & Deployed
+
+---
+
+## Dec 17, 2026: Testimonials move to the About page
+
+### Completed
+
+- "What colleagues say" (Track record) moved from the homepage to the About page, under the bio. Markup is `src/_includes/components/track-record.njk`, data is `src/_data/testimonials.json` (moved out of `home.json`).
+- `.record-*`, `.home-eyebrow`, `.home-h2` and `.home-link` styles moved from the homepage's inline `<style>` to `src/assets/css/tailwind.css` so both pages share them.
+- Homepage order is now: hero, Engagements, case study, Recent posts, Featured, CTA.
+
+### Contextual intent
+
+- The quotes name Liana, which reads as confusing on the Codesplosion homepage. On About they sit next to her bio, where the name makes sense.
+- The component is included from Markdown, so every Nunjucks tag in it trims whitespace. A blank line would end the HTML block and render the rest as a code block.
+
+### Open loops
+
+- Featured still sits on the homepage. The Dec 16 note to move it to About still stands.
 
 ---
 

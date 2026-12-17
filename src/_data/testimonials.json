@@ -1,0 +1,60 @@
+[
+  {
+    "org": "Woebot Health",
+    "role": "Director of Product Management",
+    "result": "Built the enterprise product division for an AI mental health agent, with 40% growth in activations and a 43% clinician referral rate.",
+    "quotes": [
+      {
+        "quote": "Her exceptional communication skills, combined with her technical understanding and ability to navigate complex operational challenges directly contributed to our successful deployment of Woebot in real world clinical settings and health systems, resulting in 4x higher adoption of our product than comparison follow through with behavioural health services.",
+        "name": "Alison Darcy",
+        "context": "Founder of Woebot Health, now at X, The Moonshot Factory"
+      },
+      {
+        "quote": "Liana is a strong product manager with an engineering background, who can think deeply and analytically about a particular algorithm or technical approach, while also being able to maintain a wholistic view.",
+        "name": "Casey Sackett",
+        "context": "CTO at MyHealthTeam"
+      },
+      {
+        "quote": "Getting engineers, peers within the company, AND the healthcare leaders we served comfortable with the constant barrage of new tech is NOT easy work. She handled it like a dream.",
+        "name": "Chris Hemphill",
+        "context": "AI strategy in digital mental health"
+      }
+    ]
+  },
+  {
+    "org": "MBTA",
+    "role": "Senior Product Manager",
+    "result": "Led the data-driven roadmap for MBTA.com, which reaches 15M+ monthly users, raising Net Promoter Score 26% and daily active users 9%. MBTA.com was a 2019 Webby Honoree.",
+    "quotes": [
+      {
+        "quote": "Under Liana's leadership, the web tools team has rolled out feature after feature, every one of them backed up by data showing customers navigating more easily and getting more information. With limited resources they have delivered meaningful, quality improvements at a relentless pace.",
+        "name": "Dave Barker",
+        "context": "Director, MBTA Customer Technology Department"
+      }
+    ]
+  },
+  {
+    "org": "MeYou Health",
+    "role": "Software Engineer, then Product Manager",
+    "result": "Shipped a counselor platform that raised counselor efficiency 28%, and a well-being platform with 12% higher conversion and 74% engagement 90 days after signup.",
+    "quotes": [
+      {
+        "quote": "Liana embraced every project with dedication and constantly sought to improve product performance, team productivity, and her own skillset and expertise.",
+        "name": "Josée Poirier, PhD",
+        "context": "Worked with Liana at MeYou Health"
+      }
+    ]
+  },
+  {
+    "org": "Harvard Berkman Center",
+    "role": "Senior Software Engineer",
+    "result": "Led product and technical development of the StopBadware Clearinghouse with Google, now a standalone nonprofit.",
+    "quotes": [
+      {
+        "quote": "In whatever capacity and endeavor she takes on in engineering or management she stands out because of her leadership and desire to deliver an excellent product or service.",
+        "name": "Jason Callina",
+        "context": "Fractional CTO and founding engineer"
+      }
+    ]
+  }
+]

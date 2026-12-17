@@ -1,0 +1,24 @@
+{#- Track record: each past role's result paired with recommendations from that company. Data: src/_data/testimonials.json.
+    Included from Markdown, so every tag trims whitespace: a blank line would end the HTML block and turn the rest into a code block. -#}
+<section class="not-prose" style="clear: both; margin-top: 3rem;">
+<p class="home-eyebrow">Track record</p>
+<h2 class="home-h2">What colleagues say</h2>
+{%- for item in testimonials %}
+<div class="record-row reveal">
+<div>
+<h3 style="font-size: 1.2rem; font-weight: 700; color: #1A1A1A; margin-bottom: 0.2rem;">{{ item.org }}</h3>
+<p style="font-size: 0.95rem; color: #57534E; margin-bottom: 0.75rem;">{{ item.role }}</p>
+<p style="line-height: 1.65; color: #44403C;">{{ item.result }}</p>
+</div>
+<div>
+{%- for t in item.quotes %}
+<figure class="record-quote{% if not loop.first %} record-quote-minor{% endif %}">
+<blockquote>&ldquo;{{ t.quote }}&rdquo;</blockquote>
+<figcaption><span style="font-weight: 700; color: #1A1A1A;">{{ t.name }}</span><span style="color: #57534E;">, {{ t.context }}</span></figcaption>
+</figure>
+{%- endfor %}
+</div>
+</div>
+{%- endfor %}
+<p style="margin-top: 2rem;"><a href="https://www.linkedin.com/in/lleahy/details/recommendations" class="home-link">All recommendations on LinkedIn &rarr;</a></p>
+</section>

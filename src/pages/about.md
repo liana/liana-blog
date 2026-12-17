@@ -15,5 +15,7 @@ permalink: /about/
   <p class="text-gray-700">When I am not defining roadmaps, I am studying music. Great products, like great performances, require both flawless technical execution and the ability to improvise. I am currently focused on the governance of autonomous systems and the future of fractional advisory for the startup ecosystem.</p>
 </div>
 
+{% include "components/track-record.njk" %}
+
 
 </div>
