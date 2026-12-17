@@ -38,7 +38,7 @@ Page copy lives in data files; the templates only render it:
 - `src/_data/featured.json` (About page, via `components/featured.njk`): talks and interviews, below the testimonials
 - `src/_data/engagements.json` (Engagements page, `src/engagements.njk`): `offers` (name, promise, deliverables, and an empty `price` slot that renders when filled) and `caseStudy` (the Digest summary, screenshot and the build record `ledger` with its closing line)
 - `src/_data/testimonials.json` (About page, via `components/track-record.njk`): one row per past company, each with its recommendation quotes
-- `src/_data/site.json`: `cta`, the intro-call button label and link (a mailto until a booking link exists), shared by the hero and `components/cta.njk`
+- `src/_data/site.json`: `cta`, the intro-call button label and link (the Calendly booking page, opened in a new tab), shared by the hero and `components/cta.njk`
 
 The hero logo is `src/assets/images/hero-logo.png`; the hero background matches its paper tone (`#F9F3E5`).
 
