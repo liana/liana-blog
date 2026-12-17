@@ -1,6 +1,7 @@
 {#- Google Analytics with an EU consent bar. Visitors whose browser timezone is in Europe see the bar and
     Analytics loads only after Accept; everyone else loads it with no bar. The choice is kept in localStorage.
-    Analytics loads only on the live domain; elsewhere the decision is recorded on <html data-analytics> for testing.
+    Clicks on Calendly links send generate_lead with the button placement (utm_content).
+    Analytics loads only on the live domain; elsewhere the decision and events are recorded on <html data-*> for testing.
     ID: site.analyticsId in src/_data/site.json. Policy: src/pages/privacy.md. -#}
 {%- if site.analyticsId %}
 <div id="consent-bar" class="consent-bar" role="region" aria-label="Analytics cookies" hidden>
@@ -25,8 +26,21 @@
     return !tz || /^Europe\//.test(tz) || /^Atlantic\/(Canary|Madeira|Azores|Reykjavik)$/.test(tz);
   }
 
+  // Every Calendly link sends generate_lead (the key event), with the button's utm_content as placement.
+  function trackBookingClicks() {
+    document.addEventListener("click", function (e) {
+      var a = e.target.closest && e.target.closest('a[href*="calendly.com"]');
+      if (!a) return;
+      var placement = "unknown";
+      try { placement = new URL(a.href).searchParams.get("utm_content") || "unknown"; } catch (err) {}
+      if (LIVE) window.gtag("event", "generate_lead", { placement: placement, transport_type: "beacon" });
+      else root.dataset.lastEvent = "generate_lead:" + placement;
+    });
+  }
+
   function load() {
     root.dataset.analytics = LIVE ? "loaded" : "loaded-skipped-off-site";
+    trackBookingClicks();
     if (!LIVE) return;
     window.dataLayer = window.dataLayer || [];
     window.gtag = function () { window.dataLayer.push(arguments); };
