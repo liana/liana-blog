@@ -3,11 +3,24 @@ const markdownIt = require("markdown-it");
 const markdownItAnchor = require("markdown-it-anchor");
 const pluginRss = require("@11ty/eleventy-plugin-rss");
 const syntaxHighlight = require("@11ty/eleventy-plugin-syntaxhighlight");
+const { eleventyImageTransformPlugin } = require("@11ty/eleventy-img");
 
 module.exports = function(eleventyConfig) {
   // Plugins
   eleventyConfig.addPlugin(pluginRss);
   eleventyConfig.addPlugin(syntaxHighlight);
+
+  // Images: every <img> in the built pages is resized to a few widths and served as WebP, with
+  // the original format as a fallback, so phones download a small copy. Images load when they
+  // scroll into view unless the template marks them loading="eager" (above-the-fold images,
+  // which then need a sizes attribute). The post header image also gets a 1200px copy for its zoom view. Originals in src/assets/images stay untouched.
+  eleventyConfig.addPlugin(eleventyImageTransformPlugin, {
+    formats: ["webp", "auto"],
+    widths: [400, 800], // cards top out near 360px on phones; 800 stays sharp on high-density screens
+    urlPath: "/img/",
+    outputDir: "_site/img/",
+    defaultAttributes: { loading: "lazy", decoding: "async" },
+  });
 
   // Copy assets to output
   eleventyConfig.addPassthroughCopy("src/assets/images");

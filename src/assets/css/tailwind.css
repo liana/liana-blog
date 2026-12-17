@@ -125,12 +125,14 @@
     top: 50%;
     left: 50%;
     transform: translate(-50%, -50%);
-    width: auto;
-    max-width: 90vw;
-    max-height: 90vh;
+    /* Responsive images have no reliable intrinsic size, so the zoomed box fills the screen
+       and the picture scales inside it at its own aspect ratio. */
+    width: 90vw;
+    height: 90vh;
+    object-fit: contain;
+    border: 0 !important;
     z-index: 100;
-    border-radius: 0.5rem;
-    box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.25);
+    filter: drop-shadow(0 25px 25px rgba(0, 0, 0, 0.25));
     cursor: zoom-out;
   }
 
