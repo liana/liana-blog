@@ -22,7 +22,7 @@
   ],
   "author": "Liana Leahy",
   "license": "ISC",
-  "description": "The AI explosion is here. Let's make it work for you. We help teams plan, build and launch responsible AI that works.",
+  "description": "Codesplosion helps teams plan, build and run AI products they can trust.",
   "devDependencies": {
     "@11ty/eleventy": "^3.1.2",
     "@11ty/eleventy-plugin-rss": "^2.0.4",
