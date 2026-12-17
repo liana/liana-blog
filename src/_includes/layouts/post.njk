@@ -30,8 +30,8 @@ layout: layouts/base.njk
   <!-- Post Content -->
   <div class="prose prose-lg max-w-none animate-fade-in animate-delay-2">
     {% if featured_image %}
-    <figure class="float-right not-prose" style="width: 45%; margin: 0 0 1.5rem 2rem; shape-outside: margin-box;">
-      <img src="{{ featured_image }}" alt="{{ title }}" loading="eager" fetchpriority="high" eleventy:widths="400,800,1200" sizes="(min-width: 56rem) 25rem, 45vw" class="w-full rounded-lg cursor-zoom-in" style="border: 3px solid #EDE8DF;" onclick="var z=this.classList.toggle('zoomed'), src=this.parentElement.querySelector('source'); if(src){src.sizes=z?'90vw':'(min-width: 56rem) 25rem, 45vw';}" />
+    <figure class="post-hero not-prose">
+      <img src="{{ featured_image }}" alt="{{ title }}" loading="eager" fetchpriority="high" eleventy:widths="400,800,1200" sizes="(min-width: 48rem) 25rem, 100vw" class="w-full rounded-lg cursor-zoom-in" style="border: 3px solid #EDE8DF;" onclick="var z=this.classList.toggle('zoomed'), src=this.parentElement.querySelector('source'); if(src){src.sizes=z?'90vw':'(min-width: 48rem) 25rem, 100vw';}" />
     </figure>
     {% endif %}
     {{ content | safe }}

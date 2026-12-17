@@ -119,6 +119,13 @@
   }
 }
 
+  /* Post header image: full width above the text on phones, so an opening heading never
+     leaves a gap beside it; floated right beside the text from tablet width up. */
+  .post-hero { width: 100%; margin: 0 0 1.5rem; }
+  @media (min-width: 48rem) {
+    .post-hero { float: right; width: 45%; margin: 0 0 1.5rem 2rem; shape-outside: margin-box; }
+  }
+
   /* Editorial illustration zoom */
   img.zoomed {
     position: fixed;
