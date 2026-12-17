@@ -467,7 +467,6 @@ lsof -ti:8080 | xargs kill    # Kill anything on port 8080
 
 ### Credentials
 - All sensitive info stored in GitHub Secrets
-- Password changed from `!c4nh4zDreamHost` to `1c4nh4zWebsite` (no special chars)
 - Never commit credentials to repository
 
 ### Site Status
