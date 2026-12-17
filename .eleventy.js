@@ -14,6 +14,14 @@ module.exports = function(eleventyConfig) {
   eleventyConfig.addPassthroughCopy("src/assets/js");
   eleventyConfig.addPassthroughCopy("src/robots.txt");
 
+  // Cache-busting for images: the host caches them for 30 days, so every image link in the
+  // built pages carries the same ?v=<build time> stamp as the CSS and JS (src/_data/build.js).
+  const { version } = require("./src/_data/build.js");
+  eleventyConfig.addTransform("bust-image-cache", function(content) {
+    if (!(this.page.outputPath || "").endsWith(".html")) return content;
+    return content.replace(/(["'(])(\/assets\/images\/[^"'?)\s]+)(?=["')\s])/g, `$1$2?v=${version}`);
+  });
+
   // Set passthrough copy to preserve directory structure
   eleventyConfig.setServerPassthroughCopyBehavior("passthrough");
 
