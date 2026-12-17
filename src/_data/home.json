@@ -5,5 +5,27 @@
       "Let's make it work for you."
     ],
     "tagline": "We help teams plan, build and launch responsible AI that works."
+  },
+  "stuck": {
+    "eyebrow": "Sound familiar?",
+    "heading": "Where most teams get stuck with AI",
+    "items": [
+      {
+        "situation": "You have an AI product idea and no one to build it.",
+        "offer": "Idea to Launched Product"
+      },
+      {
+        "situation": "Your AI bills keep climbing, and nobody can say what you're getting for them.",
+        "offer": "AI That Pays for Itself"
+      },
+      {
+        "situation": "Your engineers use AI coding tools, and you can't see what the tools are changing.",
+        "offer": "AI Governance Setup"
+      },
+      {
+        "situation": "You need someone to own your AI product work, but not a full-time hire.",
+        "offer": "Fractional AI Product Lead"
+      }
+    ]
   }
 }

@@ -12,7 +12,7 @@ description: "Four ways to work with Codesplosion, and a case study of an AI pro
     <h1 class="page-title">Engagements</h1>
     <div class="home-grid home-grid-2 reveal-stagger">
       {% for item in engagements.offers %}
-      <div class="home-card reveal" style="display: flex; flex-direction: column;">
+      <div id="{{ item.name | slugify }}" class="home-card reveal" style="display: flex; flex-direction: column; scroll-margin-top: 2rem;">
         <h3 style="font-size: 1.3rem; color: #1A1A1A; margin-bottom: 0.6rem;">{{ item.name }}</h3>
         <p style="line-height: 1.65; color: #44403C; margin-bottom: 1.25rem;">{{ item.promise }}</p>
         <p class="home-eyebrow" style="margin-bottom: 0.5rem;">What you get</p>
