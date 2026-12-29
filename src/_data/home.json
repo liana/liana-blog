@@ -11,20 +11,20 @@
     "heading": "Where most teams get stuck with AI",
     "items": [
       {
-        "situation": "You have an AI product idea and no one to build it.",
+        "situation": "You have budget for a new product and no one to design and build it.",
         "offer": "Idea to Launched Product"
       },
       {
-        "situation": "Your AI bills keep climbing, and nobody can say what you're getting for them.",
-        "offer": "AI That Pays for Itself"
+        "situation": "Your AI has to pass a review, and you can't show how it reaches its answers.",
+        "offer": "AI Ready for Review"
       },
       {
-        "situation": "Your engineers use AI coding tools, and you can't see what the tools are changing.",
-        "offer": "AI Governance Setup"
+        "situation": "Your AI worked in the demo, but now it gives different answers to the same question.",
+        "offer": "AI Answers You Can Trust"
       },
       {
-        "situation": "You need someone to own your AI product work, but not a full-time hire.",
-        "offer": "Fractional AI Product Lead"
+        "situation": "Your product is live, but your engineers keep building something different for every customer.",
+        "offer": "Forward Deployed Product Lead"
       }
     ]
   }

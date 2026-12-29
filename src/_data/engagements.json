@@ -2,7 +2,7 @@
   "offers": [
     {
       "name": "Idea to Launched Product",
-      "promise": "I turn your idea into a clear plan and a working first version that keeps working once real customers use it.",
+      "promise": "You have a budget and an idea, but no product yet. I design it, build it and launch it with you.",
       "deliverables": [
         "A written plan of what the product will and won't do, so the build stays focused and on budget",
         "Clickable screens you can try before anything is built, while changes are still cheap",
@@ -12,42 +12,42 @@
       "price": ""
     },
     {
-      "name": "AI That Pays for Itself",
-      "promise": "Put AI and agents where they cut real cost or time, and skip the places they only add risk.",
+      "name": "AI Ready for Review",
+      "promise": "Build AI for health, finance or another regulated field that you can explain and defend.",
       "deliverables": [
-        "A review of where AI could save your team time or money, ranked by payoff and risk",
-        "A clear recommendation to build, buy or skip for each one",
-        "A simple way to measure whether each AI tool is actually working",
-        "A written roadmap and a walkthrough call"
+        "A map of where your AI could cause harm, ranked by risk",
+        "Rules for what the AI may do, what it must never do, and when a person steps in",
+        "Answers that trace back to their sources",
+        "Records organized for customer, legal or regulatory review"
       ],
       "price": ""
     },
     {
-      "name": "AI Governance Setup",
-      "promise": "Ground rules that let your team use AI coding tools without losing control of your product.",
+      "name": "AI Answers You Can Trust",
+      "promise": "Find out why your AI gives different answers to the same question, and fix it.",
       "deliverables": [
-        "Written rules the AI follows every time, like asking before it changes anything",
-        "One automatic check that every change has to pass before it's accepted",
-        "A second review of every change, so mistakes get caught before they ship",
-        "Tests that catch an AI feature giving wrong answers before your customers do"
+        "A test set of real questions, with correct answers your experts agree on",
+        "A report on where the AI goes wrong and why",
+        "Fixes for the worst failures, retested to show what changed",
+        "Checks that catch new problems before your customers do"
       ],
       "price": ""
     },
     {
-      "name": "Fractional AI Product Lead",
-      "promise": "An experienced product leader for your AI work, part time, without a full-time hire.",
+      "name": "Forward Deployed Product Lead",
+      "promise": "Your product is live, and every customer wants something different. I work with your customers and engineers part time to decide what belongs in the product and what doesn't.",
       "deliverables": [
-        "A roadmap that ties AI work to business results",
-        "Clear requirements your engineers can build from",
-        "Launch planning and safe-use policies for AI",
-        "A direct line between working sessions"
+        "A review of your customer deployments, showing what your team keeps rebuilding",
+        "A clear call on each request: build it in, fix the rollout, or keep it a one-off",
+        "Success measures agreed with each customer, so pilots turn into daily use",
+        "A roadmap your team can run without me"
       ],
       "price": ""
     }
   ],
   "caseStudy": {
     "title": "Codesplosion Digest",
-    "summary": "A daily workspace app that puts meetings, email, tasks and news on one page, with AI briefs checked word for word against their sources. It was built by an AI coding assistant under the same rules and checks offered here.",
+    "summary": "A daily workspace app that puts meetings, email, tasks and news on one page, with AI briefs checked word for word against their sources. It was built by an AI coding assistant under written rules, with every change checked before it was accepted.",
     "url": "/posts/2026-12-16-codesplosion-digest/",
     "image": "/assets/images/case-studies/digest-dossier.jpg",
     "imageWidth": 685,
